@@ -79,12 +79,18 @@ export function seamlessNoiseTexture(size = 256, base = '#3d7a52', accent = '#2f
 }
 
 export async function loadSkyTexture(): Promise<Texture> {
-  const fromSlot = (await tryTexture('env-sky-dawn')) ?? (await tryTexture('sky.equirect'));
+  // Prefer the Fal coast equirect pack, then optional dawn drop-in, then procedural.
+  const fromSlot = (await tryTexture('sky.equirect')) ?? (await tryTexture('env-sky-dawn'));
   if (fromSlot) {
     fromSlot.mapping = EquirectangularReflectionMapping;
     return fromSlot;
   }
   return proceduralSkyTexture();
+}
+
+/** Town stamp badges from Fal pack (Victoria / Nanaimo / Tofino). */
+export async function loadTownBadge(townKey: 'victoria' | 'nanaimo' | 'tofino'): Promise<Texture | null> {
+  return tryTexture(`badge.town.${townKey}`);
 }
 
 /** Apply equirect sky to the scene when Fal drop-ins land; otherwise procedural gradient. */

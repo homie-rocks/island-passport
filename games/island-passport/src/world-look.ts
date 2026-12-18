@@ -73,7 +73,12 @@ export function buildLandMesh(
 ): Mesh {
   const pos: number[] = [];
   const col: number[] = [];
+  const uv: number[] = [];
   const c = new Color();
+  const uvAt = (wx: number, wz: number): [number, number] => [
+    (wx + MAP_W / 2) / MAP_W,
+    (wz + MAP_H / 2) / MAP_H,
+  ];
   for (const tile of tiles) {
     const [ax, ay] = tile.at; const [sx, sy] = tile.size; const h = tile.heights;
     const [x0, z0] = XZ(ax, ay); const [x1, z1] = XZ(ax + sx, ay + sy);
@@ -88,12 +93,15 @@ export function buildLandMesh(
         pos.push(v[0], v[1], v[2]);
         c.set(landColour(v[1]));
         col.push(c.r, c.g, c.b);
+        const [u, vv] = uvAt(v[0], v[2]);
+        uv.push(u * 48, vv * 80); // denser tiling so PNW paint reads at play camera distance
       }
     }
   }
   const g = new BufferGeometry();
   g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
   g.setAttribute('color', new BufferAttribute(new Float32Array(col), 3));
+  g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
   g.computeVertexNormals();
   const mat = new MeshLambertMaterial({ vertexColors: true });
   const land = new Mesh(g, mat);

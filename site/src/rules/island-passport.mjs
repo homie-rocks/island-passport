@@ -1,5 +1,5 @@
 // Written by `homie-studio build` from this studio's games. Do not edit: the next build writes it again.
-// The rules of games/island-passport, checked and guarded (build fd133670a14761dfa0bd8778b1d15577).
+// The rules of games/island-passport, checked and guarded (build 2040363480fd81205afa761e6123df25).
 // games/island-passport/src/rules.ts
 import * as __homie2 from "@homie-rocks/studio/rules/guard";
 import { defineRules, f } from "@homie-rocks/studio/rules";

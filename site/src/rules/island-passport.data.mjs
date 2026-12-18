@@ -17366,6 +17366,6 @@ export default {
     }
   },
   "seats": 16,
-  "build": "fd133670a14761dfa0bd8778b1d15577",
+  "build": "2040363480fd81205afa761e6123df25",
   "stateHash": "7462e33565280e9ff8f07bf6a0b8ccd7"
 };

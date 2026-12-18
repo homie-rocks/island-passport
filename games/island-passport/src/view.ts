@@ -5,7 +5,7 @@ import {
   DirectionalLight, DoubleSide, DynamicDrawUsage, Euler, Fog, Group,
   HemisphereLight, InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   MeshStandardMaterial, NoToneMapping, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion,
-  RingGeometry, Scene, SphereGeometry, Vector3, WebGLRenderer, type Material,
+  RepeatWrapping, RingGeometry, Scene, SphereGeometry, Vector3, WebGLRenderer, type Material,
 } from 'three';
 import { createModels, stylize } from '@homie-rocks/studio/assets';
 import { crowd, type Character } from '@homie-rocks/studio/animate';
@@ -14,7 +14,7 @@ import { createBubbles, createLabels, exposePort, paintBubbles, type BubbleIn, t
 import { openRoom, type Entity } from '@homie-rocks/studio/rules/view';
 import type rules from './rules';
 import { createGameAudio } from './audio';
-import { applySky, loadTerrainTextures } from './media';
+import { applySky, loadTerrainTextures, loadTownBadge, publicUrl, slotPath } from './media';
 import {
   MAP_W, MAP_H, XZ, LOOK, mixHex, buildLandMesh, buildWater, animateWater, buildTownCluster,
   buildHighway, scatterTrees, scatterBoulders, makeOrca, makeExplorerStandIn, hostLabel,
@@ -214,7 +214,7 @@ room.on('hello', () => {
   toast.at = performance.now();
 });
 room.on('breach', (e) => {
-  audio.play('audio.sfx.ferry', { volume: 0.35, pitch: 0.7 });
+  audio.play('audio.sfx.whale', { volume: 0.7, pitch: 0.95 + Math.random() * 0.1 });
   const at = (e as { at?: { x: number; y: number } }).at;
   if (at) burst(at.x, at.y, 0.2);
   toast.text = t('whale');
@@ -378,21 +378,41 @@ if (REAL_SHADOWS) {
 }
 scene.add(sun, new HemisphereLight(new Color(LIGHT.sky), new Color(LIGHT.ground), 1.25), new AmbientLight(0xffffff, 0.28));
 
-void applySky(scene).then(() => {
-  scene.fog = new Fog(COL.sky, 40, 130);
+void applySky(scene).then((tex) => {
+  // Warm fog from the Fal golden-hour sky average rather than flat blue.
+  scene.fog = new Fog(mixHex(COL.sky, '#f0d8bc', 0.35), 70, 200);
+  void tex;
 });
 
 const heightTiles = (mapFile as { heightTiles: { at: number[]; size: number[]; heights: number[] }[] }).heightTiles;
 const landMesh = buildLandMesh(heightTiles, STYLE_DRAW, REAL_SHADOWS);
 scene.add(landMesh);
 void loadTerrainTextures().then((tex) => {
-  // Soft tint when Fal terrain textures arrive; vertex colours stay as the base look.
-  if (tex.grass && landMesh.material instanceof MeshLambertMaterial) {
+  if (!(landMesh.material instanceof MeshLambertMaterial)) return;
+  // Grass is the dominant island cover; sand/rock remain in vertex colours near coasts/peaks.
+  if (tex.grass) {
+    tex.grass.wrapS = tex.grass.wrapT = RepeatWrapping;
+    tex.grass.repeat.set(1, 1); // UVs already tiled in the mesh
+    tex.grass.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() ?? 4);
     landMesh.material.map = tex.grass;
+    landMesh.material.color.set('#ffffff'); // let the map + vertex colours drive tint
     landMesh.material.vertexColors = true;
     landMesh.material.needsUpdate = true;
   }
 });
+
+const townBadgeImgs: (HTMLImageElement | null)[] = TOWN_NAMES.map(() => null);
+for (const key of ['victoria', 'nanaimo', 'tofino'] as const) {
+  const idx = TOWN_NAMES.findIndex((n) => n.toLowerCase() === key);
+  if (idx < 0) continue;
+  const rel = slotPath(`badge.town.${key}`);
+  if (!rel) continue;
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = publicUrl(rel);
+  img.onload = () => { townBadgeImgs[idx] = img; };
+  void loadTownBadge(key);
+}
 
 const waterBuilt = buildWater(heightTiles);
 const water = waterBuilt.mesh;
@@ -722,16 +742,19 @@ function drawHud(cw: number, ch: number, phone: boolean, tNow: number): void {
     ctx.fillText(msg, cw / 2, ch - (phone ? 132 : 70));
   }
 
-  // toast
+  // toast (+ town badge when a stamp lands)
   if (toast.text && tNow - toast.at < 2200) {
     const u = (tNow - toast.at) / 2200;
     ctx.globalAlpha = u < 0.15 ? u / 0.15 : u > 0.75 ? (1 - u) / 0.25 : 1;
     ctx.font = `700 ${phone ? 18 : 22}px ${FONT_DISPLAY}`;
     const tw = ctx.measureText(toast.text).width + 36;
-    paper(cw / 2 - tw / 2, ch * 0.22, tw, 44, 16);
+    const badge = me.nearTown >= 0 ? townBadgeImgs[me.nearTown] : null;
+    const badgeSize = badge ? 44 : 0;
+    paper(cw / 2 - (tw + badgeSize) / 2, ch * 0.22, tw + badgeSize, 44, 16);
+    if (badge) ctx.drawImage(badge, cw / 2 - (tw + badgeSize) / 2 + 6, ch * 0.22 + 4, 36, 36);
     ctx.fillStyle = PAL.gold;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(toast.text, cw / 2, ch * 0.22 + 22);
+    ctx.fillText(toast.text, cw / 2 + badgeSize / 2, ch * 0.22 + 22);
     ctx.globalAlpha = 1;
   }
 
@@ -1125,5 +1148,9 @@ exposePort(net, {
   },
 });
 
-// Soft ambient loop once a gesture unlocks audio.
-addEventListener('pointerdown', () => { audio.loop('audio.ambience.ocean', { volume: 0.28 }); }, { once: true });
+// Soft ambient + island music once a gesture unlocks audio; welcome VO once.
+addEventListener('pointerdown', () => {
+  audio.loop('audio.ambience.ocean', { volume: 0.26 });
+  audio.loop('audio.music.island', { volume: 0.18 });
+  audio.voice('voice.guide.welcome', lang);
+}, { once: true });
