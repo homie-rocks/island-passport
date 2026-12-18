@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "sfx": {
+    "coin": [["core/coin-1.ogg"], ["core/coin-2.ogg"]],
+    "powerup": [["core/powerup-1.ogg"]],
+    "land": [["core/land-1.ogg"]],
+    "thud": [["core/thud-1.ogg"]]
+  },
+  "music": {}
+}

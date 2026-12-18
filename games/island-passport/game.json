@@ -1,0 +1,101 @@
+{
+  "id": "island-passport",
+  "name": "Island Passport",
+  "blurb": "Explore Vancouver Island with friends: walk, drive, bike, boat, surf and seaplane between glowing towns. Meet venue hosts, watch whales offshore, and stamp real Enjoy places \u2014 joyful public multiplayer, no combat.",
+  "tags": [
+    "Exploration",
+    "Social",
+    "Sandbox"
+  ],
+  "license": "MIT",
+  "genre": [
+    "Exploration",
+    "Social"
+  ],
+  "players": {
+    "min": 1,
+    "max": 16
+  },
+  "roundSeconds": 0,
+  "entry": "src/view.ts",
+  "needs": {
+    "three": "0.185.1",
+    "@types/three": "0.185.1"
+  },
+  "assets": "library",
+  "landing": {
+    "pitch": "Hop from trails to highways, harbours to surf breaks, then soar by seaplane. Stamp live venues and share the Island with whoever drops in.",
+    "about": "Island Passport is Enjoy the Island\u2019s multiplayer world: a stylized Vancouver Island fed by live EnjoyVancouverIsland.com venues and events. Travel modes are one tap away. Venue hosts greet you in towns. Whales and wildlife keep the coast alive.",
+    "howToPlay": [
+      "Join a public room \u2014 strangers and friends share the same Island.",
+      "Walk, or press Mode to cycle car \u2192 bike \u2192 boat \u2192 surf \u2192 seaplane.",
+      "Approach a glowing town or host, press Interact / E for a stamp.",
+      "Check in for real with GPS or QR when you\u2019re at the place.",
+      "Watch for whales offshore and critters in the woods."
+    ],
+    "controls": {
+      "phone": "Drag to move; Jump, Interact and Mode on the right.",
+      "computer": "WASD move, Space jump, E interact, V cycle travel mode."
+    },
+    "players": {
+      "one": "explorer",
+      "many": "islanders"
+    },
+    "credits": [
+      {
+        "role": "Places & events",
+        "name": "Enjoy Vancouver Island"
+      },
+      {
+        "role": "Made with",
+        "name": "Homie"
+      },
+      {
+        "role": "Models",
+        "name": "KayKit / Kenney (CC0)"
+      },
+      {
+        "role": "Sky & textures",
+        "name": "Fal"
+      },
+      {
+        "role": "Sound & voice",
+        "name": "ElevenLabs"
+      }
+    ]
+  },
+  "chat": {
+    "mode": "lines",
+    "lines": {
+      "wave": "Wave from the trail!",
+      "whale": "Whale off the port bow!",
+      "stamp": "Just stamped \u2014 who\u2019s next?",
+      "surf": "West coast surf looks good.",
+      "plane": "Seaplane to the next town?",
+      "gg": "Beautiful Island today."
+    },
+    "emoji": {
+      "whale": "\ud83d\udc0b",
+      "stamp": "\ud83d\udcee",
+      "surf": "\ud83c\udfc4"
+    }
+  },
+  "screen": {
+    "share": {
+      "desk": "top-right",
+      "phone": "top-right"
+    },
+    "chat": {
+      "at": "top-left",
+      "y": 96
+    }
+  },
+  "room": {
+    "host": "server",
+    "rest": "idle"
+  },
+  "from": {
+    "starter": "hero-rush-3d",
+    "studio": "0.58.33"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "v": 1,
+  "kind": "sfx",
+  "set": "island-crew",
+  "style": "clean",
+  "variants": 3,
+  "at": "2026-11-05T17:56:41.945Z",
+  "made": "synthesized on this computer by the Homie plugin's sound skill (no samples, no provider)",
+  "for": {
+    "game": "island-crew"
+  },
+  "effects": [
+    {
+      "name": "land",
+      "preset": "land",
+      "about": "a soft thud with a knock on top: landing, a heavy footfall (the knock is what a phone speaker plays)",
+      "files": [
+        {
+          "file": "music/island-crew/sfx/land-1.wav",
+          "ogg": "music/island-crew/sfx/land-1.ogg",
+          "seconds": 0.139,
+          "peakDb": -3.57,
+          "rmsDb": -20.29,
+          "loudestDb": -16,
+          "level": "small",
+          "targetDb": -16,
+          "preset": "land"
+        },
+        {
+          "file": "music/island-crew/sfx/land-2.wav",
+          "ogg": "music/island-crew/sfx/land-2.ogg",
+          "seconds": 0.143,
+          "peakDb": -5.52,
+          "rmsDb": -20.38,
+          "loudestDb": -16,
+          "level": "small",
+          "targetDb": -16,
+          "preset": "land"
+        },
+        {
+          "file": "music/island-crew/sfx/land-3.wav",
+          "ogg": "music/island-crew/sfx/land-3.ogg",
+          "seconds": 0.144,
+          "peakDb": -5.03,
+          "rmsDb": -20.4,
+          "loudestDb": -16,
+          "level": "small",
+          "targetDb": -16,
+          "preset": "land"
+        }
+      ]
+    },
+    {
+      "name": "coin",
+      "preset": "coin",
+      "about": "a two-note pickup chime: a coin, a gem, a point",
+      "files": [
+        {
+          "file": "music/island-crew/sfx/coin-1.wav",
+          "ogg": "music/island-crew/sfx/coin-1.ogg",
+          "seconds": 0.309,
+          "peakDb": -9.31,
+          "rmsDb": -17.6,
+          "loudestDb": -12,
+          "level": "normal",
+          "targetDb": -12,
+          "preset": "coin"
+        },
+        {
+          "file": "music/island-crew/sfx/coin-2.wav",
+          "ogg": "music/island-crew/sfx/coin-2.ogg",
+          "seconds": 0.319,
+          "peakDb": -9.37,
+          "rmsDb": -17.64,
+          "loudestDb": -12,
+          "level": "normal",
+          "targetDb": -12,
+          "preset": "coin"
+        },
+        {
+          "file": "music/island-crew/sfx/coin-3.wav",
+          "ogg": "music/island-crew/sfx/coin-3.ogg",
+          "seconds": 0.328,
+          "peakDb": -9.4,
+          "rmsDb": -17.68,
+          "loudestDb": -12,
+          "level": "normal",
+          "targetDb": -12,
+          "preset": "coin"
+        }
+      ]
+    },
+    {
+      "name": "powerup",
+      "preset": "powerup",
+      "about": "a four-step rising arpeggio with shimmer: a power-up, a level up",
+      "files": [
+        {
+          "file": "music/island-crew/sfx/powerup-1.wav",
+          "ogg": "music/island-crew/sfx/powerup-1.ogg",
+          "seconds": 0.858,
+          "peakDb": -5.74,
+          "rmsDb": -18.82,
+          "loudestDb": -12,
+          "level": "normal",
+          "targetDb": -12,
+          "preset": "powerup"
+        }
+      ]
+    },
+    {
+      "name": "win",
+      "preset": "win",
+      "about": "a short major fanfare: a round won",
+      "files": [
+        {
+          "file": "music/island-crew/sfx/win-1.wav",
+          "ogg": "music/island-crew/sfx/win-1.ogg",
+          "seconds": 1.612,
+          "peakDb": -1,
+          "rmsDb": -16.51,
+          "loudestDb": -12.06,
+          "level": "normal",
+          "targetDb": -12,
+          "preset": "win"
+        }
+      ]
+    },
+    {
+      "name": "click",
+      "preset": "click",
+      "about": "a UI tick: a button, a hover, a menu move",
+      "files": [
+        {
+          "file": "music/island-crew/sfx/click-1.wav",
+          "ogg": "music/island-crew/sfx/click-1.ogg",
+          "seconds": 0.027,
+          "peakDb": -9.87,
+          "rmsDb": -20,
+          "loudestDb": -20,
+          "level": "ui",
+          "targetDb": -20,
+          "preset": "click"
+        },
+        {
+          "file": "music/island-crew/sfx/click-2.wav",
+          "ogg": "music/island-crew/sfx/click-2.ogg",
+          "seconds": 0.028,
+          "peakDb": -9.89,
+          "rmsDb": -20,
+          "loudestDb": -20,
+          "level": "ui",
+          "targetDb": -20,
+          "preset": "click"
+        },
+        {
+          "file": "music/island-crew/sfx/click-3.wav",
+          "ogg": "music/island-crew/sfx/click-3.ogg",
+          "seconds": 0.028,
+          "peakDb": -9.88,
+          "rmsDb": -20,
+          "loudestDb": -20,
+          "level": "ui",
+          "targetDb": -20,
+          "preset": "click"
+        }
+      ]
+    },
+    {
+      "name": "confirm",
+      "preset": "confirm",
+      "about": "a UI yes: two notes up",
+      "files": [
+        {
+          "file": "music/island-crew/sfx/confirm-1.wav",
+          "ogg": "music/island-crew/sfx/confirm-1.ogg",
+          "seconds": 0.201,
+          "peakDb": -13.27,
+          "rmsDb": -24.86,
+          "loudestDb": -20,
+          "level": "ui",
+          "targetDb": -20,
+          "preset": "confirm"
+        }
+      ]
+    },
+    {
+      "name": "whoosh",
+      "preset": "whoosh",
+      "about": "a slow air swell and fall: a pass-by, a transition",
+      "files": [
+        {
+          "file": "music/island-crew/sfx/whoosh-1.wav",
+          "ogg": "music/island-crew/sfx/whoosh-1.ogg",
+          "seconds": 0.681,
+          "peakDb": -5.53,
+          "rmsDb": -21.55,
+          "loudestDb": -16,
+          "level": "small",
+          "targetDb": -16,
+          "preset": "whoosh"
+        },
+        {
+          "file": "music/island-crew/sfx/whoosh-2.wav",
+          "ogg": "music/island-crew/sfx/whoosh-2.ogg",
+          "seconds": 0.702,
+          "peakDb": -4.95,
+          "rmsDb": -21.67,
+          "loudestDb": -16,
+          "level": "small",
+          "targetDb": -16,
+          "preset": "whoosh"
+        },
+        {
+          "file": "music/island-crew/sfx/whoosh-3.wav",
+          "ogg": "music/island-crew/sfx/whoosh-3.ogg",
+          "seconds": 0.723,
+          "peakDb": -6.19,
+          "rmsDb": -21.41,
+          "loudestDb": -16,
+          "level": "small",
+          "targetDb": -16,
+          "preset": "whoosh"
+        }
+      ]
+    },
+    {
+      "name": "thud",
+      "preset": "thud",
+      "about": "a heavy wooden knock: a door, a crate landing",
+      "files": [
+        {
+          "file": "music/island-crew/sfx/thud-1.wav",
+          "ogg": "music/island-crew/sfx/thud-1.ogg",
+          "seconds": 0.21,
+          "peakDb": -1.9,
+          "rmsDb": -17.6,
+          "loudestDb": -12,
+          "level": "normal",
+          "targetDb": -12,
+          "preset": "thud"
+        },
+        {
+          "file": "music/island-crew/sfx/thud-2.wav",
+          "ogg": "music/island-crew/sfx/thud-2.ogg",
+          "seconds": 0.212,
+          "peakDb": -1.99,
+          "rmsDb": -17.61,
+          "loudestDb": -12,
+          "level": "normal",
+          "targetDb": -12,
+          "preset": "thud"
+        },
+        {
+          "file": "music/island-crew/sfx/thud-3.wav",
+          "ogg": "music/island-crew/sfx/thud-3.ogg",
+          "seconds": 0.212,
+          "peakDb": -2.32,
+          "rmsDb": -17.66,
+          "loudestDb": -12,
+          "level": "normal",
+          "targetDb": -12,
+          "preset": "thud"
+        }
+      ]
+    }
+  ],
+  "spec": {
+    "style": "clean",
+    "variants": 3,
+    "effects": [
+      {
+        "name": "land"
+      },
+      {
+        "name": "coin"
+      },
+      {
+        "name": "powerup"
+      },
+      {
+        "name": "win"
+      },
+      {
+        "name": "click"
+      },
+      {
+        "name": "confirm"
+      },
+      {
+        "name": "whoosh"
+      },
+      {
+        "name": "thud"
+      }
+    ]
+  }
+}

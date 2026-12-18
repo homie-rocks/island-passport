@@ -1,0 +1,6 @@
+[
+  {
+    "name": "sponsor-grant",
+    "event": "order.paid"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "slug": "island-passport-sfx",
+      "kind": "sfx",
+      "title": "Island Passport UI & stamps",
+      "blurb": "Clicks, confirms, stamp chimes and light motion for the passport map (phone-safe).",
+      "published": false,
+      "for": { "game": "island-passport" },
+      "files": [
+        { "role": "audio", "path": "music/island-passport/sfx/click-1.ogg", "type": "audio/ogg" },
+        { "role": "audio", "path": "music/island-passport/sfx/confirm-1.ogg", "type": "audio/ogg" },
+        { "role": "audio", "path": "music/island-passport/sfx/coin-1.ogg", "type": "audio/ogg" },
+        { "role": "audio", "path": "music/island-passport/sfx/whoosh-1.ogg", "type": "audio/ogg" }
+      ],
+      "credits": "Synthesized UI set; replace via media-slots when a bespoke pack is ready.",
+      "rights": { "provider": "studio", "commercial": true, "attribution": null }
+    },
+    {
+      "slug": "island-ambience",
+      "kind": "loop",
+      "title": "Coast ambience",
+      "blurb": "Optional low loop for the explore map—surf, wind, distant gulls.",
+      "published": false,
+      "for": { "game": "island-passport" },
+      "files": [],
+      "credits": "Unfilled slot; see games/island-passport/assets/media-slots.json#ambience-coast."
+    }
+  ]
+}
