@@ -66165,6 +66165,6 @@ export default {
     }
   },
   "seats": 16,
-  "build": "66dae560219be6a7e837cd0addc0c46f",
+  "build": "b52c9ad0bd3266edc24f476c21f36368",
   "stateHash": "e380bdecbbfe56cfa5d3b583b40837c7"
 };

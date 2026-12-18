@@ -10,7 +10,7 @@ import {
 import { createModels, stylize } from '@homie-rocks/studio/assets';
 import { crowd, type Character } from '@homie-rocks/studio/animate';
 import { guardGestures, PALETTE, AI_MARK, type Slot } from '@homie-rocks/studio/netplay';
-import { createBubbles, createLabels, exposePort, paintBubbles, type BubbleIn, type BubbleOut, type LabelIn, type LabelOut } from '@homie-rocks/studio/port';
+import { createBubbles, createLabels, exposePort, paintBubbles, PlayerYaw, type BubbleIn, type BubbleOut, type LabelIn, type LabelOut } from '@homie-rocks/studio/port';
 import { openRoom, type Entity } from '@homie-rocks/studio/rules/view';
 import type rules from './rules';
 import { createGameAudio } from './audio';
@@ -24,7 +24,23 @@ import {
 import styleFile from '../style.json';
 import mapFile from '../map/main.json';
 
-const room = openRoom<typeof rules>({ net: { game: 'island-passport', arrival: 'game' } });
+/* Camera yaw is player-owned (Homie port/camera rules): stick/WASD read against the
+ * camera, and the camera never auto-chases body heading — that feedback loop spins
+ * the view whenever a thumb holds a slight angle. Explicit look-drag only. */
+const lookYaw = new PlayerYaw(0);
+const LOOK_SENS = 0.14; // degrees per pixel — intentional look, not twitchy
+const view3 = { x: MAP_W / 2, y: MAP_H / 2, dist: 12, yaw: 0 };
+const screenBasis = (): { right: [number, number]; up: [number, number] } => {
+  const c = Math.cos(view3.yaw);
+  const s = Math.sin(view3.yaw);
+  // Matches moveVector: screen +x → (c,-s); screen up (key W / stick up) → (-s,-c).
+  return { right: [c, -s], up: [-s, -c] };
+};
+
+const room = openRoom<typeof rules>({
+  net: { game: 'island-passport', arrival: 'game' },
+  screenBasis,
+});
 const net = room.net;
 guardGestures({ touch: 'canvas' });
 const R_AV = 0.44;
@@ -279,6 +295,7 @@ addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 
 const stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0, active: false };
+const look = { id: -1, lx: 0, ly: 0, active: false };
 const canvas = document.getElementById('c') as HTMLCanvasElement;
 const hudCanvas = document.getElementById('hud') as HTMLCanvasElement;
 const ctx = hudCanvas.getContext('2d') as CanvasRenderingContext2D;
@@ -291,6 +308,14 @@ const drawerHits: { id: string; x: number; y: number; w: number; h: number; kind
 
 function hitDrawer(x: number, y: number) {
   return drawerHits.find((h) => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) ?? null;
+}
+
+function beginLook(e: PointerEvent): void {
+  look.id = e.pointerId;
+  look.lx = e.clientX;
+  look.ly = e.clientY;
+  look.active = true;
+  canvas.setPointerCapture(e.pointerId);
 }
 
 canvas.addEventListener('pointerdown', (e) => {
@@ -313,6 +338,11 @@ canvas.addEventListener('pointerdown', (e) => {
     return;
   }
   if (e.pointerType === 'mouse') {
+    // Right / middle drag orbits the camera (player-owned yaw). Left click interacts.
+    if ((e.button === 2 || e.button === 1) && !passportOpen) {
+      beginLook(e);
+      return;
+    }
     if (e.button === 0 && !passportOpen) pending.interact = true;
     return;
   }
@@ -326,16 +356,37 @@ canvas.addEventListener('pointerdown', (e) => {
     else pending.mode = true;
     return;
   }
-  if (stick.active && e.pointerId !== stick.id) { pending.interact = true; return; }
+  // First finger = move stick; second finger = look (never both on the same pointer).
+  if (stick.active && e.pointerId !== stick.id) {
+    if (!look.active) beginLook(e);
+    return;
+  }
   stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = e.clientX; stick.y = e.clientY; stick.active = true;
   canvas.setPointerCapture(e.pointerId);
 });
-canvas.addEventListener('pointermove', (e) => { if (e.pointerId === stick.id) { stick.x = e.clientX; stick.y = e.clientY; } });
-const endStick = (e: PointerEvent): void => { if (e.pointerId === stick.id) { stick.active = false; stick.id = -1; } };
-canvas.addEventListener('pointerup', endStick);
-canvas.addEventListener('pointercancel', endStick);
+canvas.addEventListener('pointermove', (e) => {
+  if (e.pointerId === stick.id) {
+    stick.x = e.clientX;
+    stick.y = e.clientY;
+  }
+  if (e.pointerId === look.id && look.active) {
+    const dx = e.clientX - look.lx;
+    const dy = e.clientY - look.ly;
+    look.lx = e.clientX;
+    look.ly = e.clientY;
+    // Horizontal drag yaws; vertical is reserved (pitch stays style-driven).
+    lookYaw.turn(dx * LOOK_SENS);
+    void dy;
+  }
+});
+const endPointer = (e: PointerEvent): void => {
+  if (e.pointerId === stick.id) { stick.active = false; stick.id = -1; }
+  if (e.pointerId === look.id) { look.active = false; look.id = -1; }
+};
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); });
 
-const view3 = { x: MAP_W / 2, y: MAP_H / 2, dist: 12, yaw: 0 };
 function moveVector(): { x: number; y: number } {
   let x = 0; let y = 0;
   if (keys.has('KeyA') || keys.has('ArrowLeft')) x -= 1;
@@ -349,6 +400,7 @@ function moveVector(): { x: number; y: number } {
   }
   const len = Math.hypot(x, y);
   if (len > 1) { x /= len; y /= len; }
+  // Camera-relative axes (Homie rule 1): same on-screen push → same world way, every frame.
   const c = Math.cos(view3.yaw); const s = Math.sin(view3.yaw);
   return { x: x * c + y * s, y: -x * s + y * c };
 }
@@ -632,10 +684,19 @@ function poseHero(h: Hero, at: { x: number; y: number; h: number; mode: number }
   h.speed += (Math.min(sp, 22) - h.speed) * Math.min(1, dt * 10);
   const vh = dt > 0 ? (at.h - h.ph) / dt : 0;
   h.px = at.x; h.py = at.y; h.ph = at.h;
-  if (pose) h.yaw = Math.atan2(pose.heading.x, pose.heading.y);
+  let turnDelta = 0;
+  if (pose && (Math.abs(pose.heading.x) + Math.abs(pose.heading.y)) > 0.05) {
+    const want = Math.atan2(pose.heading.x, pose.heading.y);
+    let d = want - h.yaw;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    // Mode-aware facing: walk snaps quickly; vehicles ease so they don't whip with stick noise.
+    const turnK = at.mode === 0 ? 12 : at.mode === 2 ? 8 : 5.5;
+    turnDelta = d * Math.min(1, dt * turnK);
+    h.yaw += turnDelta;
+  }
   h.root.rotation.y = h.yaw;
-  // Banking lean for bike / boat / plane
-  const lean = Math.max(-0.25, Math.min(0.25, (pose?.heading.x ?? 0) * 0.08));
+  // Gentle bank from turn rate (bike / boat / plane) — not from world heading.x.
+  const lean = Math.max(-0.22, Math.min(0.22, turnDelta * 2.8));
   if (at.mode === 2 || at.mode === 3 || at.mode === 5) h.root.rotation.z = lean;
   else h.root.rotation.z = 0;
   ensureVehicle(h, at.mode);
@@ -720,10 +781,11 @@ function placeCamera(want: { x: number; y: number; dist: number; yaw: number; li
   view3.x += (want.x - view3.x) * kp;
   view3.y += (want.y - view3.y) * kp;
   view3.dist += (want.dist - view3.dist) * kp;
+  // Yaw is player-owned: track look input tightly, never chase body heading.
   let dyaw = want.yaw - view3.yaw;
   while (dyaw > Math.PI) dyaw -= Math.PI * 2;
   while (dyaw < -Math.PI) dyaw += Math.PI * 2;
-  view3.yaw += dyaw * Math.min(1, dt * 3.2);
+  view3.yaw += dyaw * Math.min(1, dt * 14);
   const [tx, tz] = XZ(view3.x, view3.y);
   const back = Math.cos(PITCH) * view3.dist;
   const lift = want.lift ?? 1.1;
@@ -1154,16 +1216,12 @@ function draw(tNow: number, dt: number): void {
     waypointBeacon.visible = false;
   }
 
-  // camera follow
+  // Camera follows position/distance only. Yaw stays on lookYaw (Homie port/camera
+  // rule 2): never re-aim from body.heading while a direction is held — that spun
+  // the island whenever a phone stick sat slightly off-center.
   const focus = me.has ? me : null;
   const dist = followDistance(cw, ch, phone, upright, focus?.mode ?? 0);
-  let yaw = view3.yaw;
-  if (focus) {
-    const pose = room.me;
-    if (pose && (Math.abs(pose.heading.x) + Math.abs(pose.heading.y)) > 0.1) {
-      yaw = Math.atan2(pose.heading.x, pose.heading.y) + Math.PI;
-    }
-  }
+  const yaw = (lookYaw.yaw * Math.PI) / 180;
   placeCamera({
     x: focus?.x ?? MAP_W / 2,
     y: focus?.y ?? MAP_H / 2,
@@ -1430,6 +1488,13 @@ exposePort(net, {
     drawCalls: () => renderer.info.render.calls,
     triangles: () => renderer.info.render.triangles,
     mode: () => modeLabel(me.mode),
+    camera: () => ({
+      x: view3.x,
+      y: view3.y,
+      dist: view3.dist,
+      yaw: view3.yaw,
+      yawDeg: lookYaw.yaw,
+    }),
   },
 });
 

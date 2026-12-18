@@ -22,7 +22,14 @@
     "three": "0.185.1",
     "@types/three": "0.185.1"
   },
-  "assets": "library",
+  "assets": {
+    "budgets": {
+      "triangles": 8000,
+      "bytes": 1500000,
+      "texturePx": 1024,
+      "materials": 2
+    }
+  },
   "landing": {
     "pitch": "Hop from trails to highways, harbours to surf breaks, then soar by seaplane. Stamp live venues and share the Island with whoever drops in.",
     "about": "Island Passport is Enjoy the Island\u2019s multiplayer world: a stylized Vancouver Island fed by live EnjoyVancouverIsland.com venues and events. Travel modes are one tap away. Venue hosts greet you in towns. Whales and wildlife keep the coast alive.",
@@ -34,8 +41,8 @@
       "Watch for whales offshore and critters in the woods."
     ],
     "controls": {
-      "phone": "Drag to move; Jump, Interact and Mode on the right.",
-      "computer": "WASD move, Space jump, E interact, V cycle travel mode."
+      "phone": "Drag to move; second finger to look around; Jump, Interact and Mode on the right.",
+      "computer": "WASD move, right-drag to look, Space jump, E interact, V cycle travel mode."
     },
     "players": {
       "one": "explorer",
