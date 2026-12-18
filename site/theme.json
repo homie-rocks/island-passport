@@ -1,0 +1,9 @@
+{
+  "palette": "tide",
+  "bg": "#0c1824",
+  "fg": "#e8f4f8",
+  "accent": "#2d6a4f",
+  "glow": "#7eb8da",
+  "display": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "radius": 18
+}

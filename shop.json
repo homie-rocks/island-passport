@@ -1,0 +1,58 @@
+{
+  "currency": "cad",
+  "till": "stripe",
+  "refundDays": 14,
+  "automaticTax": false,
+  "items": [
+    {
+      "id": "featured-pin",
+      "kind": "sponsor",
+      "name": "Featured pin",
+      "blurb": "Your place gets a gold star on the Island map for 30 days. Clearly labelled Sponsored. Never changes stamps, quests or the leaderboard.",
+      "price": 2900,
+      "gives": [
+        "sponsor:featured"
+      ]
+    },
+    {
+      "id": "stamp-plus",
+      "kind": "sponsor",
+      "name": "Stamp+",
+      "blurb": "Your place is highlighted when someone stamps nearby, for 30 days. Clearly labelled Sponsored.",
+      "price": 4900,
+      "gives": [
+        "sponsor:stamp"
+      ]
+    },
+    {
+      "id": "event-spotlight",
+      "kind": "sponsor",
+      "name": "Event spotlight",
+      "blurb": "One event gets a pulsing ring on the map for a week. Clearly labelled Sponsored.",
+      "price": 1900,
+      "gives": [
+        "sponsor:event"
+      ]
+    },
+    {
+      "id": "town-quest",
+      "kind": "sponsor",
+      "name": "Town quest sponsor",
+      "blurb": "Present a weekly town quest for one week. One sponsor per town. Clearly labelled Sponsored.",
+      "price": 9900,
+      "gives": [
+        "sponsor:quest"
+      ]
+    },
+    {
+      "id": "rally-billboard",
+      "kind": "sponsor",
+      "name": "Rally billboard",
+      "blurb": "A billboard on the Island Rally course for a week (the racer comes later). Clearly labelled Sponsored.",
+      "price": 3900,
+      "gives": [
+        "sponsor:billboard"
+      ]
+    }
+  ]
+}
