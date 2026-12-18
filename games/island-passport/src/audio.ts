@@ -13,8 +13,9 @@ export type GameAudio = {
 export function createGameAudio(): GameAudio {
   const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   const ctx = AC ? new AC({ latencyHint: 'interactive' }) : null;
-  const buffers = new Map<string, AudioBuffer>();
+  const buffers = new Map<string, AudioBuffer | null>();
   const loops: AudioBufferSourceNode[] = [];
+  const failed = new Set<string>();
   const manifestSfx: Record<string, string[][]> = {
     coin: [['core/coin-1.ogg'], ['core/coin-2.ogg']],
     powerup: [['core/powerup-1.ogg']],
@@ -37,21 +38,24 @@ export function createGameAudio(): GameAudio {
 
   async function decode(url: string): Promise<AudioBuffer | null> {
     if (!ctx) return null;
-    const hit = buffers.get(url);
-    if (hit) return hit;
+    if (failed.has(url)) return null;
+    if (buffers.has(url)) return buffers.get(url) ?? null;
     try {
       const r = await fetch(url);
-      if (!r.ok) return null;
+      if (!r.ok) { failed.add(url); buffers.set(url, null); return null; }
       const ab = await r.arrayBuffer();
       const buf = await ctx.decodeAudioData(ab.slice(0));
       buffers.set(url, buf);
       return buf;
     } catch {
+      failed.add(url);
+      buffers.set(url, null);
       return null;
     }
   }
 
   async function resolveBuffer(id: string): Promise<AudioBuffer | null> {
+    if (failed.has(`id:${id}`)) return null;
     const rel = slotPath(id);
     if (rel) {
       const b = await decode(publicUrl(rel));
@@ -62,6 +66,7 @@ export function createGameAudio(): GameAudio {
     if (fb === 'manifest-powerup') return pickManifest('powerup');
     if (fb === 'procedural-thud') return synthThud();
     if (fb === 'procedural-horn') return synthHorn();
+    if (fb === 'none' || !fb) failed.add(`id:${id}`);
     return null;
   }
 

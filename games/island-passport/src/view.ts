@@ -114,7 +114,20 @@ type WorldFeed = { venues?: { id?: string; name?: string; lat?: number; lng?: nu
 let worldFeed: WorldFeed = {};
 let worldReady = false;
 void (async () => {
-  const urls = ['/api/custom/world', 'https://www.enjoyvancouverisland.com/api/public/world', './data/world.json'];
+  const origin = (() => {
+    try {
+      if (location.origin && location.origin !== 'null') return location.origin;
+      if (document.referrer) return new URL(document.referrer).origin;
+    } catch { /* */ }
+    return '';
+  })();
+  const urls = [
+    origin ? `${origin}/api/custom/world` : '',
+    './data/world.json',
+    '../data/world.json',
+    origin ? `${origin}/api/public/world` : '',
+    'https://www.enjoyvancouverisland.com/api/public/world',
+  ].filter(Boolean);
   for (const u of urls) {
     try {
       const r = await fetch(u);
