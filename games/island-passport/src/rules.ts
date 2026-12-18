@@ -261,11 +261,19 @@ export default defineRules({
             line: 0,
           });
         }
-        // Whales off the west-ish coast of the playable map.
-        for (let w = 0; w < 3; w++) {
-          const hx = 30 + w * 18;
-          const hy = 160 + (w % 2) * 12;
-          world.spawn('whale', { x: hx, y: hy, z: 0.3 }, { homeX: hx, homeY: hy, phase: w * 2.2 });
+        // Whales off the coasts — include a pair near Victoria so boat/surf players see orcas.
+        const whaleHomes = [
+          { x: 105, y: 128 }, // south of Victoria harbour
+          { x: 88, y: 145 },
+          { x: 42, y: 95 },   // west coast
+          { x: 28, y: 55 },
+          { x: 55, y: 170 },  // north
+        ];
+        for (let w = 0; w < whaleHomes.length; w++) {
+          const home = whaleHomes[w]!;
+          world.spawn('whale', { x: home.x, y: home.y, z: 0.35 }, {
+            homeX: home.x, homeY: home.y, phase: w * 1.7,
+          });
         }
         for (let c = 0; c < 8; c++) {
           const t = towns[c % Math.max(1, towns.length)] || { x: 80, y: 100, z: 0 };

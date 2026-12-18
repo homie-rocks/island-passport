@@ -1,5 +1,5 @@
 // Written by `homie-studio build` from this studio's games. Do not edit: the next build writes it again.
-// The rules of games/island-passport, checked and guarded (build 9ee3bedb85dfa957a4241f7893f415a2).
+// The rules of games/island-passport, checked and guarded (build fd133670a14761dfa0bd8778b1d15577).
 // games/island-passport/src/rules.ts
 import * as __homie2 from "@homie-rocks/studio/rules/guard";
 import { defineRules, f } from "@homie-rocks/studio/rules";
@@ -95,10 +95,19 @@ var move = defineMove({
       };
     } else {
       slide(body, delta, ctx);
+      if (__homie.p(body.pos.z, __homie.l("games/island-passport/src/move.ts", 82)) < 0.15) {
+        __homie.w(body, __homie.l("games/island-passport/src/move.ts", 83)).pos = {
+          x: body.pos.x,
+          y: body.pos.y,
+          z: 0.15
+        };
+        vz = 0;
+        __homie.w(body, __homie.l("games/island-passport/src/move.ts", 85)).grounded = true;
+      }
     }
-    __homie.w(body, __homie.l("games/island-passport/src/move.ts", 82)).vel = {
-      x: __homie.p(delta.x, __homie.l("games/island-passport/src/move.ts", 83)) / __homie.p(dt, __homie.l("games/island-passport/src/move.ts", 83)),
-      y: __homie.p(delta.y, __homie.l("games/island-passport/src/move.ts", 84)) / __homie.p(dt, __homie.l("games/island-passport/src/move.ts", 84)),
+    __homie.w(body, __homie.l("games/island-passport/src/move.ts", 88)).vel = {
+      x: __homie.p(delta.x, __homie.l("games/island-passport/src/move.ts", 89)) / __homie.p(dt, __homie.l("games/island-passport/src/move.ts", 89)),
+      y: __homie.p(delta.y, __homie.l("games/island-passport/src/move.ts", 90)) / __homie.p(dt, __homie.l("games/island-passport/src/move.ts", 90)),
       z: mode === MODE_PLANE || mode === MODE_BOAT || mode === MODE_SURF ? 0 : body.grounded ? 0 : vz
     };
   }
@@ -505,30 +514,45 @@ var rules_default = defineRules({
             line: 0
           }], __homie2.l("games/island-passport/src/rules.ts", 258));
         }
-        for (let w3 = 0; w3 < 3; w3++) {
-          __homie2.t("games/island-passport/src/rules.ts", 265);
-          const hx = 30 + w3 * 18;
-          const hy = 160 + w3 % 2 * 12;
+        const whaleHomes = [{
+          x: 105,
+          y: 128
+        }, {
+          x: 88,
+          y: 145
+        }, {
+          x: 42,
+          y: 95
+        }, {
+          x: 28,
+          y: 55
+        }, {
+          x: 55,
+          y: 170
+        }];
+        for (let w3 = 0; w3 < __homie2.p(whaleHomes.length, __homie2.l("games/island-passport/src/rules.ts", 272)); w3++) {
+          __homie2.t("games/island-passport/src/rules.ts", 272);
+          const home = __homie2.g(whaleHomes, w3, __homie2.l("games/island-passport/src/rules.ts", 273));
           __homie2.c(world, "spawn", ["whale", {
-            x: hx,
-            y: hy,
-            z: 0.3
+            x: home.x,
+            y: home.y,
+            z: 0.35
           }, {
-            homeX: hx,
-            homeY: hy,
-            phase: w3 * 2.2
-          }], __homie2.l("games/island-passport/src/rules.ts", 268));
+            homeX: home.x,
+            homeY: home.y,
+            phase: w3 * 1.7
+          }], __homie2.l("games/island-passport/src/rules.ts", 274));
         }
         for (let c3 = 0; c3 < 8; c3++) {
-          __homie2.t("games/island-passport/src/rules.ts", 270);
-          const t3 = __homie2.g(towns, c3 % Math.max(1, __homie2.p(towns.length, __homie2.l("games/island-passport/src/rules.ts", 271))), __homie2.l("games/island-passport/src/rules.ts", 271)) || {
+          __homie2.t("games/island-passport/src/rules.ts", 278);
+          const t3 = __homie2.g(towns, c3 % Math.max(1, __homie2.p(towns.length, __homie2.l("games/island-passport/src/rules.ts", 279))), __homie2.l("games/island-passport/src/rules.ts", 279)) || {
             x: 80,
             y: 100,
             z: 0
           };
           const species = c3 % 3;
-          const hx = __homie2.p(t3.x, __homie2.l("games/island-passport/src/rules.ts", 273)) + (species === 2 ? -18 : 3);
-          const hy = __homie2.p(t3.y, __homie2.l("games/island-passport/src/rules.ts", 274)) + (species === 2 ? 8 : -4);
+          const hx = __homie2.p(t3.x, __homie2.l("games/island-passport/src/rules.ts", 281)) + (species === 2 ? -18 : 3);
+          const hy = __homie2.p(t3.y, __homie2.l("games/island-passport/src/rules.ts", 282)) + (species === 2 ? 8 : -4);
           __homie2.c(world, "spawn", ["critter", {
             x: hx,
             y: hy,
@@ -538,7 +562,7 @@ var rules_default = defineRules({
             homeX: hx,
             homeY: hy,
             phase: c3 * 0.9
-          }], __homie2.l("games/island-passport/src/rules.ts", 275));
+          }], __homie2.l("games/island-passport/src/rules.ts", 283));
         }
       }
     }

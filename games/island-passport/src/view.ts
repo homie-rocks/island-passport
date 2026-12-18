@@ -1,29 +1,31 @@
 // Island Passport view: third-person sandbox — walk / drive / bike / boat / surf / seaplane,
 // venue hosts, whales & wildlife, live Enjoy world feed. Presentation only; rules own outcomes.
 import {
-  AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, Color, ConeGeometry, CylinderGeometry,
-  DirectionalLight, DoubleSide, DynamicDrawUsage, Euler, EquirectangularReflectionMapping, Fog, Group,
+  AmbientLight, BoxGeometry, BufferAttribute, Color, ConeGeometry, CylinderGeometry,
+  DirectionalLight, DoubleSide, DynamicDrawUsage, Euler, Fog, Group,
   HemisphereLight, InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   MeshStandardMaterial, NoToneMapping, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion,
   RingGeometry, Scene, SphereGeometry, Vector3, WebGLRenderer, type Material,
 } from 'three';
 import { createModels, stylize } from '@homie-rocks/studio/assets';
-import { crowd, loadCharacter, type Character } from '@homie-rocks/studio/animate';
+import { crowd, type Character } from '@homie-rocks/studio/animate';
 import { guardGestures, PALETTE, AI_MARK, type Slot } from '@homie-rocks/studio/netplay';
 import { createBubbles, createLabels, exposePort, paintBubbles, type BubbleIn, type BubbleOut, type LabelIn, type LabelOut } from '@homie-rocks/studio/port';
 import { openRoom, type Entity } from '@homie-rocks/studio/rules/view';
 import type rules from './rules';
 import { createGameAudio } from './audio';
-import { loadSkyTexture } from './media';
+import { applySky, loadTerrainTextures } from './media';
+import {
+  MAP_W, MAP_H, XZ, LOOK, mixHex, buildLandMesh, buildWater, animateWater, buildTownCluster,
+  buildHighway, scatterTrees, scatterBoulders, makeOrca, makeExplorerStandIn, hostLabel,
+  cullLandmarkTags, sampleTownHeight,
+} from './world-look';
 import styleFile from '../style.json';
 import mapFile from '../map/main.json';
 
 const room = openRoom<typeof rules>({ net: { game: 'island-passport', arrival: 'game' } });
 const net = room.net;
 guardGestures({ touch: 'canvas' });
-
-const MAP_W = 120;
-const MAP_H = 200;
 const R_AV = 0.44;
 const HERO_M = 1.7;
 const MAX_SLOTS = 16;
@@ -40,9 +42,15 @@ const HEROES = ['knight', 'barbarian', 'mage', 'rogue', 'rogue-hooded'] as const
 const HERO_BUDGET = { triangles: 8000, texturePx: 1024, materials: 2, bytes: 1536 * 1024 };
 
 const colourOf = (slot: number, seat: number | null): string => PALETTE[(seat ?? slot) % PALETTE.length] as string;
-const BOT_NAMES = ['Cedar', 'Marin', 'Sooke', 'Hal', 'Tess', 'Kai', 'Nora', 'Reed'];
-const botName = (slot: number): string => BOT_NAMES[slot % BOT_NAMES.length] as string;
-const labelName = (name: string, bot: boolean): string => (name.endsWith(AI_MARK) ? name : bot ? `${name} · bot` : name);
+const BOT_NAMES = ['Cedar', 'Marin', 'Sooke', 'Hal', 'Tess', 'Kai', 'Nora', 'Reed', 'Wren', 'Lux'];
+const botName = (key: number): string => BOT_NAMES[Math.abs(key) % BOT_NAMES.length] as string;
+const labelName = (name: string, bot: boolean): string => (name.endsWith(AI_MARK) ? name : bot ? `${name} · explorer` : name);
+function botKey(id: string, seat: number | null): number {
+  if (seat !== null && seat >= 0) return seat;
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
+  return h;
+}
 
 /* ------------------------------------------------------------------ style */
 interface StyleTokens {
@@ -61,17 +69,13 @@ const CAM = { pitch: 32, distance: 9, fov: 48, ...(STYLE.camera ?? {}) };
 const FONT_DISPLAY = STYLE.fonts?.display ? `"${STYLE.fonts.display}", system-ui, sans-serif` : 'system-ui, sans-serif';
 const FONT_BODY = STYLE.fonts?.body ? `"${STYLE.fonts.body}", system-ui, sans-serif` : 'system-ui, sans-serif';
 
-function mixHex(a: string, b: string, k: number): string {
-  const ca = new Color(a); const cb = new Color(b);
-  return `#${new Color().copy(ca).lerp(cb, k).getHexString()}`;
-}
 const COL = {
   sky: LIGHT.sky ?? PAL.bg,
-  meadow: '#5e9a6a',
-  meadowDark: '#3d7a52',
-  water: '#3d7ea8',
-  waterDeep: '#2a5f7a',
-  sand: '#d4c4a0',
+  meadow: LOOK.meadow,
+  meadowDark: LOOK.meadowDark,
+  water: LOOK.water,
+  waterDeep: LOOK.waterDeep,
+  sand: LOOK.sand,
   town: PAL.gold,
   ink: PAL.ink,
   paper: mixHex(PAL.bg, '#ffffff', 0.55),
@@ -358,7 +362,7 @@ const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: '
 renderer.toneMapping = NoToneMapping;
 const scene = new Scene();
 scene.background = new Color(COL.sky);
-scene.fog = new Fog(COL.sky, 35, 110);
+scene.fog = new Fog(mixHex(COL.sky, '#cfe6f4', 0.25), 70, 200);
 const camera = new PerspectiveCamera(CAM.fov, 1, 0.5, 400);
 const REAL_SHADOWS = Math.min(innerWidth, innerHeight) > 540;
 if (REAL_SHADOWS) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; }
@@ -374,91 +378,50 @@ if (REAL_SHADOWS) {
 }
 scene.add(sun, new HemisphereLight(new Color(LIGHT.sky), new Color(LIGHT.ground), 1.25), new AmbientLight(0xffffff, 0.28));
 
-void loadSkyTexture().then((tex) => {
-  tex.mapping = EquirectangularReflectionMapping;
-  scene.background = tex;
+void applySky(scene).then(() => {
+  scene.fog = new Fog(COL.sky, 40, 130);
 });
 
-/** rules (x,y,z) → three.js (x, y-up, z) centered on map */
-const XZ = (x: number, y: number): [number, number] => [x - MAP_W / 2, y - MAP_H / 2];
-
-function dice(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-
-function facets(tris: number[][], colours: string[]): BufferGeometry {
-  const pos = new Float32Array(tris.length * 9); const col = new Float32Array(tris.length * 9); const c = new Color();
-  tris.forEach((t, i) => { pos.set(t, i * 9); c.set(colours[i] as string); for (let k = 0; k < 3; k++) col.set([c.r, c.g, c.b], i * 9 + k * 3); });
-  const g = new BufferGeometry();
-  g.setAttribute('position', new BufferAttribute(pos, 3));
-  g.setAttribute('color', new BufferAttribute(col, 3));
-  g.computeVertexNormals();
-  return g;
-}
-
-/* terrain from heightTiles */
-{
-  const tiles = (mapFile as { heightTiles: { at: number[]; size: number[]; heights: number[] }[] }).heightTiles;
-  const tris: number[][] = []; const cols: string[] = [];
-  const roll = dice(19);
-  const tones = [COL.meadow, COL.meadowDark, mixHex(COL.meadow, PAL.good, 0.25), mixHex(COL.meadow, COL.sand, 0.2), mixHex(COL.meadow, PAL.ink, 0.08)];
-  for (const tile of tiles) {
-    const [ax, ay] = tile.at; const [sx, sy] = tile.size; const h = tile.heights;
-    const [x0, z0] = XZ(ax, ay); const [x1, z1] = XZ(ax + sx, ay + sy);
-    const a = [x0, h[0] ?? 0.2, z0]; const b = [x1, h[1] ?? 0.2, z0];
-    const c = [x1, h[2] ?? 0.2, z1]; const d = [x0, h[3] ?? 0.2, z1];
-    const flip = roll() < 0.5;
-    for (const t of flip ? [[a, d, b], [b, d, c]] : [[a, d, c], [a, c, b]]) {
-      tris.push(t.flat());
-      cols.push(tones[Math.floor(roll() * tones.length)] as string);
-    }
+const heightTiles = (mapFile as { heightTiles: { at: number[]; size: number[]; heights: number[] }[] }).heightTiles;
+const landMesh = buildLandMesh(heightTiles, STYLE_DRAW, REAL_SHADOWS);
+scene.add(landMesh);
+void loadTerrainTextures().then((tex) => {
+  // Soft tint when Fal terrain textures arrive; vertex colours stay as the base look.
+  if (tex.grass && landMesh.material instanceof MeshLambertMaterial) {
+    landMesh.material.map = tex.grass;
+    landMesh.material.vertexColors = true;
+    landMesh.material.needsUpdate = true;
   }
-  const land = new Mesh(facets(tris, cols), new MeshLambertMaterial({ vertexColors: true }));
-  land.receiveShadow = REAL_SHADOWS;
-  stylize(land, STYLE_DRAW);
-  scene.add(land);
-}
-
-/* water plane with subtle motion */
-const waterGeo = new PlaneGeometry(MAP_W * 1.6, MAP_H * 1.6, 32, 48);
-waterGeo.rotateX(-Math.PI / 2);
-const waterMat = new MeshLambertMaterial({
-  color: COL.water, transparent: true, opacity: 0.82, flatShading: true,
 });
-const water = new Mesh(waterGeo, waterMat);
-water.position.set(0, 0.02, 0);
-water.receiveShadow = false;
-scene.add(water);
-const waterBase = (waterGeo.attributes.position as BufferAttribute).array as Float32Array;
-const waterRest = Float32Array.from(waterBase);
 
-/* town markers */
+const waterBuilt = buildWater(heightTiles);
+const water = waterBuilt.mesh;
+const waterGeo = waterBuilt.geo;
+const waterRest = waterBuilt.base;
+const foamStrip = waterBuilt.foam;
+scene.add(water, foamStrip);
+
+/* stylized coastal towns + highway + forest */
 const townGroup = new Group();
 scene.add(townGroup);
-const townMeshes: Mesh[] = [];
+const townBeacons: (Mesh | null)[] = [];
+const townHeights: number[] = [];
 {
   const towns = (mapFile as { spots: { towns: number[][] } }).spots.towns;
+  const liveEvents = new Set((worldFeed.events ?? []).map((e) => e.venueId).filter(Boolean));
   for (let i = 0; i < towns.length; i++) {
     const [tx, ty] = towns[i]!;
-    const [x, z] = XZ(tx, ty);
-    const pillar = new Mesh(
-      new CylinderGeometry(0.35, 0.55, 2.4, 8),
-      new MeshLambertMaterial({ color: mixHex(PAL.gold, PAL.accent, (i % 3) * 0.2) }),
-    );
-    pillar.position.set(x, 1.2, z);
-    pillar.castShadow = REAL_SHADOWS;
-    stylize(pillar, STYLE_DRAW);
-    townGroup.add(pillar);
-    townMeshes.push(pillar);
-    const ring = new Mesh(
-      new RingGeometry(1.6, 2.1, 24),
-      new MeshBasicMaterial({ color: PAL.gold, transparent: true, opacity: 0.45, side: DoubleSide }),
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.set(x, 0.08, z);
-    townGroup.add(ring);
+    const ground = sampleTownHeight(heightTiles, tx, ty);
+    const eventLive = liveEvents.size > 0 && i % 4 === 3;
+    const built = buildTownCluster(i, tx, ty, i % 4, eventLive, STYLE_DRAW, REAL_SHADOWS);
+    built.root.position.y = ground;
+    townGroup.add(built.root);
+    townBeacons.push(built.beacon);
+    townHeights.push(built.height + ground);
   }
+  scene.add(buildHighway(towns, STYLE_DRAW));
+  scene.add(scatterTrees(heightTiles, STYLE_DRAW, REAL_SHADOWS, 240));
+  scene.add(scatterBoulders(heightTiles, STYLE_DRAW, REAL_SHADOWS, 90));
 }
 
 /* soft discs for shadows */
@@ -492,9 +455,11 @@ interface Hero {
 const heroes = new Map<string, Hero>();
 
 function standIn(colour: string): Mesh {
-  const geo = new CylinderGeometry(0.28, 0.32, 1.1, 8);
-  geo.translate(0, 0.55, 0);
-  return new Mesh(geo, new MeshLambertMaterial({ color: colour }));
+  // Group wrapped as Mesh-compatible stand-in root for Hero.stand typing.
+  const g = makeExplorerStandIn(colour);
+  const proxy = new Mesh(new SphereGeometry(0.01, 3, 2), new MeshBasicMaterial({ visible: false }));
+  proxy.add(g);
+  return proxy;
 }
 
 function clearHero(h: Hero): void {
@@ -520,30 +485,12 @@ function heroFor(id: string, kind: string, colour: string): Hero {
 }
 
 function dressHero(h: Hero, colour: string): void {
+  // Modern island explorers: procedural stand-ins (kit heroes are medieval knights).
   clearHero(h);
   h.stand = standIn(colour);
   h.body.add(h.stand);
-  const want = h.kind;
-  void loadHero(want).then(async (ok) => {
-    if (!ok || h.kind !== want || heroes.get(h.id) !== h) return;
-    const char = await loadCharacter(models, heroUrl(want), { tune: T }).catch(() => null);
-    if (!char || h.kind !== want || heroes.get(h.id) !== h) { char?.dispose(); return; }
-    clearHero(h);
-    const own = new Map<Material, MeshStandardMaterial>();
-    char.model.traverse((o) => {
-      const mesh = o as Mesh;
-      if (!mesh.isMesh) return;
-      const m = mesh.material as MeshStandardMaterial;
-      let c = own.get(m);
-      if (!c) { c = m.clone(); own.set(m, c); h.mats.push(c); }
-      mesh.material = c;
-      mesh.castShadow = REAL_SHADOWS;
-      mesh.frustumCulled = false;
-    });
-    char.root.rotation.y = h.yaw;
-    h.char = char;
-    h.body.add(char.root);
-  });
+  h.body.visible = true;
+  void loadHero(h.kind); // keep asset pipeline warm for future Fal drop-ins
 }
 
 function vehicleKey(mode: number): PropKey | null {
@@ -559,13 +506,16 @@ function ensureVehicle(h: Hero, mode: number): void {
   if (h.vehicle) { h.root.remove(h.vehicle); h.vehicle = null; }
   h.vehicleMode = mode;
   const key = vehicleKey(mode);
-  if (!key) { h.body.visible = true; return; }
+  // Always keep the explorer visible (standing, seated on vehicle, or riding board).
+  h.body.visible = true;
+  if (!key) { h.body.position.set(0, 0, 0); return; }
   const g = new Group();
   h.vehicle = g;
   h.root.add(g);
-  // seat avatar slightly for vehicles
-  h.body.visible = mode === 0 || mode === 2;
-  if (mode === 2) h.body.position.set(0, 0.35, 0);
+  if (mode === 1) h.body.position.set(0, 0.55, 0);
+  else if (mode === 2) h.body.position.set(0, 0.4, 0);
+  else if (mode === 3 || mode === 4) h.body.position.set(0, 0.45, 0);
+  else if (mode === 5) h.body.position.set(0, 0.7, 0);
   else h.body.position.set(0, 0, 0);
   const proxy = new Mesh(
     mode === 5 ? new ConeGeometry(0.6, 2.2, 6) : mode >= 3 ? new BoxGeometry(1.8, 0.4, 0.9) : new BoxGeometry(1.6, 0.55, 0.9),
@@ -593,7 +543,10 @@ function ensureVehicle(h: Hero, mode: number): void {
 
 function poseHero(h: Hero, at: { x: number; y: number; h: number; mode: number }, dt: number, pose: Entity | undefined): void {
   const [x, z] = XZ(at.x, at.y);
-  h.root.position.set(x, at.h, z);
+  // Keep avatars visibly above the water plane in every mode (walk wade, boat, surf, fly).
+  const floor = at.mode === 5 ? Math.max(at.h, 2.5) : Math.max(at.h, at.mode >= 3 ? 0.35 : 0.18);
+  h.root.position.set(x, floor, z);
+  h.body.visible = true;
   const dx = at.x - h.px; const dy = at.y - h.py;
   const step = Math.hypot(dx, dy);
   const sp = !Number.isFinite(step) || step > 4 || dt <= 0 ? 0 : step / dt;
@@ -622,15 +575,8 @@ function npcRoot(id: string): Group {
   if (!g) { g = new Group(); scene.add(g); npcRoots.set(id, g); }
   return g;
 }
-function makeWhale(): Group {
-  const g = new Group();
-  const body = new Mesh(new SphereGeometry(1.1, 10, 8), new MeshLambertMaterial({ color: '#3d4a55' }));
-  body.scale.set(2.2, 0.7, 1);
-  const fin = new Mesh(new ConeGeometry(0.35, 1.2, 5), new MeshLambertMaterial({ color: '#2a333b' }));
-  fin.position.set(0, 0.6, -1.4); fin.rotation.x = Math.PI;
-  g.add(body, fin);
-  stylize(body, STYLE_DRAW); stylize(fin, STYLE_DRAW);
-  return g;
+function makeWhale(index = 0): Group {
+  return makeOrca(index % 3 === 2);
 }
 function makeCritter(kind: number): Group {
   const g = new Group();
@@ -641,15 +587,17 @@ function makeCritter(kind: number): Group {
   stylize(body, STYLE_DRAW);
   return g;
 }
-function makeHost(role: number): Group {
-  const g = new Group();
+function makeHost(role: number, town: number): Group {
   const colours = [PAL.accent2, PAL.accent, PAL.good, PAL.gold];
-  const body = new Mesh(new CylinderGeometry(0.28, 0.32, 1.2, 8), new MeshLambertMaterial({ color: colours[role % 4] }));
-  body.position.y = 0.6;
-  const hat = new Mesh(new ConeGeometry(0.28, 0.35, 6), new MeshLambertMaterial({ color: COL.ink }));
-  hat.position.y = 1.35;
-  g.add(body, hat);
-  stylize(body, STYLE_DRAW); stylize(hat, STYLE_DRAW);
+  const g = makeExplorerStandIn(colours[role % 4] as string);
+  // Soft role accent: café apron / guide sash
+  const sash = new Mesh(
+    new BoxGeometry(0.5, 0.12, 0.08),
+    new MeshLambertMaterial({ color: colours[role % 4] }),
+  );
+  sash.position.set(0, 1.05, 0.32);
+  g.add(sash);
+  g.userData.town = town;
   return g;
 }
 
@@ -750,17 +698,17 @@ function drawHud(cw: number, ch: number, phone: boolean, tNow: number): void {
   ctx.fillStyle = mixHex(COL.ink, PAL.accent2, 0.35);
   ctx.fillText(`${me.stamps} ${t('stamps')} · ${modeLabel(me.mode)}`, pad + 14, pad + (phone ? 40 : 42));
 
-  // live feed chip
+  // live feed chip — sit under passport card so it never fights Chat/Share
   if (worldReady) {
     const venues = worldFeed.venues?.length ?? 0;
     const events = worldFeed.events?.length ?? 0;
     const chip = `${venues} ${t('venues')} · ${events} ${t('events')}`;
     ctx.font = `600 ${phone ? 11 : 12}px ${FONT_BODY}`;
-    const tw = ctx.measureText(chip).width + 24;
-    paper(cw - pad - tw, pad + (phone ? 8 : 4), tw, 32, 16);
+    const tw = Math.min(cw * 0.55, ctx.measureText(chip).width + 24);
+    paper(pad, pad + (phone ? 80 : 86), tw, 28, 14);
     ctx.fillStyle = PAL.accent2;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(chip, cw - pad - tw / 2, pad + (phone ? 24 : 20));
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(chip, pad + 12, pad + (phone ? 94 : 100));
   }
 
   // prompt near town/host
@@ -792,6 +740,65 @@ function drawHud(cw: number, ch: number, phone: boolean, tNow: number): void {
   ctx.fillStyle = 'rgba(26,47,51,0.55)';
   ctx.textAlign = 'right';
   ctx.fillText(lang === 'en' ? 'L · FR' : 'L · EN', cw - pad, ch - (phone ? 18 : 14));
+
+  // minimap / town compass (decluttered navigation for fly + travel)
+  {
+    const size = phone ? 88 : 112;
+    const mx = pad;
+    const my = ch - pad - size - (phone ? 8 : 4);
+    ctx.fillStyle = 'rgba(255,255,255,0.78)';
+    ctx.strokeStyle = 'rgba(26,47,51,0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(mx, my, size, size, 14);
+    ctx.fill(); ctx.stroke();
+    const towns = (mapFile as { spots: { towns: number[][] } }).spots.towns;
+    const sx = (size - 16) / MAP_W;
+    const sy = (size - 16) / MAP_H;
+    // water + sparse land silhouette from height tiles
+    ctx.fillStyle = 'rgba(45,184,196,0.28)';
+    ctx.fillRect(mx + 8, my + 8, size - 16, size - 16);
+    ctx.fillStyle = 'rgba(47,110,68,0.7)';
+    for (let i = 0; i < heightTiles.length; i += 6) {
+      const tile = heightTiles[i]!;
+      const avg = ((tile.heights[0] ?? 0) + (tile.heights[2] ?? 0)) * 0.5;
+      if (avg < 0.12) continue;
+      const px = mx + 8 + (tile.at[0] ?? 0) * sx;
+      const py = my + 8 + (tile.at[1] ?? 0) * sy;
+      ctx.fillRect(px, py, Math.max(1.2, (tile.size[0] ?? 2) * sx), Math.max(1.2, (tile.size[1] ?? 2) * sy));
+    }
+    ctx.fillStyle = 'rgba(212,180,100,0.95)';
+    for (const twn of towns) {
+      const px = mx + 8 + (twn[0] ?? 0) * sx;
+      const py = my + 8 + (twn[1] ?? 0) * sy;
+      ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    if (me.has) {
+      const px = mx + 8 + me.x * sx;
+      const py = my + 8 + me.y * sy;
+      ctx.fillStyle = PAL.accent;
+      ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+      // quick-hop compass: nearest town tick
+      let best = -1; let bestD = Infinity;
+      for (let i = 0; i < towns.length; i++) {
+        const d = Math.hypot((towns[i]![0] ?? 0) - me.x, (towns[i]![1] ?? 0) - me.y);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      if (best >= 0) {
+        const twn = towns[best]!;
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(mx + 8 + (twn[0] ?? 0) * sx, my + 8 + (twn[1] ?? 0) * sy);
+        ctx.stroke();
+        ctx.font = `700 9px ${FONT_BODY}`;
+        ctx.fillStyle = COL.ink;
+        ctx.textAlign = 'left';
+        ctx.fillText(TOWN_NAMES[best] ?? '', mx + 10, my + 14);
+      }
+    }
+  }
 
   // touch controls
   buttons.length = 0;
@@ -852,21 +859,15 @@ function draw(tNow: number, dt: number): void {
   const upright = phone && ch > cw * 1.15;
   PITCH = upright ? Math.max(0.42, PITCH0 - 0.12) : PITCH0;
 
-  // water ripple
-  for (let i = 0; i < waterRest.length; i += 3) {
-    const x = waterRest[i]!; const z = waterRest[i + 2]!;
-    waterBase[i + 1] = 0.02 + Math.sin(tNow * 0.0012 + x * 0.08 + z * 0.05) * 0.08
-      + Math.sin(tNow * 0.0007 + x * 0.03 - z * 0.04) * 0.05;
-  }
-  (waterGeo.attributes.position as BufferAttribute).needsUpdate = true;
-  waterGeo.computeVertexNormals();
+  animateWater(waterGeo, waterRest, tNow, foamStrip);
 
-  // town pulse from local proximity (shared is room-handler only)
-  for (let i = 0; i < townMeshes.length; i++) {
-    const m = townMeshes[i]!;
+  // town beacon pulse near player / live events
+  for (let i = 0; i < townBeacons.length; i++) {
+    const b = townBeacons[i];
+    if (!b) continue;
     const hot = me.nearTown === i;
-    m.scale.setScalar(hot ? 1 + 0.08 * Math.sin(tNow / 180) : 1);
-    if (hot) (m.material as MeshLambertMaterial).color.set(mixHex(PAL.gold, '#ffffff', 0.25 + 0.15 * Math.sin(tNow / 200)));
+    const pulse = 1 + 0.12 * Math.sin(tNow / 180 + i);
+    b.scale.setScalar(hot ? pulse * 1.15 : pulse);
   }
 
   // camera follow
@@ -890,6 +891,10 @@ function draw(tNow: number, dt: number): void {
   let nb = 0;
   youRing.visible = false;
   const tags: LabelIn[] = [];
+  const explorerTagCandidates: {
+    dist: number; own: boolean; tag: LabelIn; seat: number | null; bot: boolean;
+    head: { x: number; y: number };
+  }[] = [];
   const heads = new Map<string, { x: number; y: number; seat: number; mine: boolean }>();
   const names = new Map<number, Slot>((net.slots ?? []).map((s) => [s.slot, s]));
   const fs = Math.round(Math.max(14, Math.min(20, (15 * Math.min(cw, ch)) / 720)));
@@ -917,19 +922,37 @@ function draw(tNow: number, dt: number): void {
       youRing.scale.setScalar(1 + 0.04 * Math.sin(tNow / 220));
     }
     const slotInfo = seat !== null ? [...names.values()].find((s) => s.seat === seat) : null;
-    const nm = own && !net.watching ? `You · ${modeLabel(mode)}` : labelName(slotInfo?.name ?? (d.bot ? botName(seat ?? 0) : `Player ${(seat ?? 0) + 1}`), d.bot);
+    const nm = own && !net.watching
+      ? `You · ${modeLabel(mode)}`
+      : labelName(slotInfo?.name ?? (d.bot ? botName(botKey(d.id, seat)) : `Player ${(seat ?? 0) + 1}`), d.bot);
     const head = onScreen(x, y, hgt + HERO_M + 0.2, cw, ch);
     const mid = onScreen(x, y, hgt + HERO_M * 0.45, cw, ch);
     const foot = onScreen(x, y, 0, cw, ch);
-    if (head.ok) {
-      const tw = ctx.measureText(nm).width;
-      tags.push({
-        key: d.id, text: nm, x: head.x, y: head.y - 3, w: tw, h: fs * 1.2,
-        below: foot.y + 10 + fs * 1.2,
-        body: { left: mid.x - 20, top: head.y, right: mid.x + 20, bottom: foot.y + 8 },
-        self: own, rank: d.bot ? 10_000 : 0,
+    const dist = Math.hypot(x - (focus?.x ?? me.x), y - (focus?.y ?? me.y));
+    // Collect candidates; hard-capped after the loop (self + at most one neighbour).
+    if (head.ok && (own || dist < (phone ? 7 : 10))) {
+      explorerTagCandidates.push({
+        dist: own ? -1 : dist,
+        own,
+        tag: {
+          key: d.id, text: nm, x: head.x, y: head.y - 3, w: ctx.measureText(nm).width, h: fs * 1.2,
+          below: foot.y + 10 + fs * 1.2,
+          body: { left: mid.x - 20, top: head.y, right: mid.x + 20, bottom: foot.y + 8 },
+          self: own, rank: own ? 0 : (d.bot ? 8_000 + dist : dist),
+        },
+        seat, bot: d.bot, head,
       });
-      if (seat !== null && !d.bot) heads.set(d.id, { x: head.x, y: head.y - 3, seat, mine: own });
+    }
+  }
+  {
+    const selfTag = explorerTagCandidates.find((c) => c.own);
+    const others = explorerTagCandidates.filter((c) => !c.own).sort((a, b) => a.dist - b.dist);
+    const keep = selfTag ? [selfTag, ...others.slice(0, 1)] : others.slice(0, 1);
+    for (const c of keep) {
+      tags.push(c.tag);
+      if (c.seat !== null && !c.bot) {
+        heads.set(String(c.tag.key), { x: c.head.x, y: c.head.y - 3, seat: c.seat, mine: c.own });
+      }
     }
   }
   crowd([...heroes.values()].map((h) => h.char).filter((c): c is Character => Boolean(c)), camera, { near: 20, far: 45 });
@@ -937,39 +960,77 @@ function draw(tNow: number, dt: number): void {
     if (hero.seen !== frames) { clearHero(hero); scene.remove(hero.root); heroes.delete(id); }
   }
 
-  // hosts
+  // hosts + towns — distance-cull labels (nearest 2–3 only)
+  const landmarkCandidates: { dist: number; tag: LabelIn }[] = [];
   const seenNpc = new Set<string>();
   room.each('host', (e) => {
     seenNpc.add(e.id);
+    const town = Number(e.town) || 0;
     let g = npcRoots.get(e.id);
     if (!g) {
       g = npcRoot(e.id);
-      g.add(makeHost(Number(e.role) || 0));
+      g.add(makeHost(Number(e.role) || 0, town));
     }
+    const ground = sampleTownHeight(heightTiles, e.pos.x, e.pos.y);
     const [x, z] = XZ(e.pos.x, e.pos.y);
-    g.position.set(x, e.pos.z, z);
-    g.rotation.y = tNow * 0.0004;
-    const role = roleLabel(Number(e.role) || 0);
-    const town = TOWN_NAMES[Number(e.town) % TOWN_NAMES.length] ?? 'Town';
-    const text = `${role} · ${town}`;
-    const head = onScreen(e.pos.x, e.pos.y, 2.1, cw, ch);
-    if (head.ok) {
-      tags.push({
-        key: e.id, text, x: head.x, y: head.y - 2, w: ctx.measureText(text).width, h: fs * 1.1,
-        self: false, rank: 5000,
+    g.position.set(x, Math.max(e.pos.z, ground), z);
+    g.rotation.y = tNow * 0.00035 + town * 0.4;
+    const text = hostLabel(town, lang);
+    const head = onScreen(e.pos.x, e.pos.y, ground + 2.1, cw, ch);
+    const dist = Math.hypot(e.pos.x - (focus?.x ?? me.x), e.pos.y - (focus?.y ?? me.y));
+    if (head.ok && dist < 28) {
+      landmarkCandidates.push({
+        dist,
+        tag: {
+          key: e.id, text, x: head.x, y: head.y - 2, w: ctx.measureText(text).width, h: fs * 1.1,
+          self: false, rank: 100 + dist,
+        },
       });
     }
   });
 
-  // whales
+  // nearest towns (not every town label)
+  {
+    const towns = (mapFile as { spots: { towns: number[][] } }).spots.towns;
+    for (let i = 0; i < towns.length; i++) {
+      const [tx, ty] = towns[i]!;
+      const dist = Math.hypot(tx - (focus?.x ?? me.x), ty - (focus?.y ?? me.y));
+      if (dist > 32) continue;
+      const hh = townHeights[i] ?? 2.4;
+      const head = onScreen(tx, ty, hh, cw, ch);
+      if (!head.ok) continue;
+      const text = TOWN_NAMES[i] ?? 'Town';
+      landmarkCandidates.push({
+        dist,
+        tag: {
+          key: `town:${i}`, text, x: head.x, y: head.y - 2, w: ctx.measureText(text).width, h: fs * 1.1,
+          self: false, rank: 200 + dist,
+        },
+      });
+    }
+  }
+  // At most 1 town + 1 host label (plus explorer self/neighbour above) → ~3 pills total.
+  const townsOnly = landmarkCandidates.filter((c) => String(c.tag.key).startsWith('town:'));
+  const hostsOnly = landmarkCandidates.filter((c) => !String(c.tag.key).startsWith('town:'));
+  for (const item of cullLandmarkTags(townsOnly, 1)) tags.push(item.tag);
+  for (const item of cullLandmarkTags(hostsOnly, 1)) tags.push(item.tag);
+
+  // whales (sculpted orcas / humpbacks)
+  let whaleI = 0;
   room.each('whale', (e) => {
     seenNpc.add(e.id);
     let g = npcRoots.get(e.id);
-    if (!g) { g = npcRoot(e.id); g.add(makeWhale()); }
+    if (!g) { g = npcRoot(e.id); g.add(makeWhale(whaleI)); }
+    const phase = Number(e.phase) || 0;
+    const breach = Math.max(0, Math.sin(phase) * 1.1);
     const [x, z] = XZ(e.pos.x, e.pos.y);
-    g.position.set(x, e.pos.z, z);
-    g.rotation.y = Math.atan2(Math.cos(Number(e.phase) || 0), Math.sin(Number(e.phase) || 0));
+    g.position.set(x, 0.25 + breach * 1.4 + e.pos.z, z);
+    g.rotation.y = Math.atan2(Math.cos(phase), Math.sin(phase));
+    g.rotation.x = -0.15 + breach * 0.45;
+    const spout = g.getObjectByName('spout');
+    if (spout) spout.visible = breach > 0.55;
     blobs.setMatrixAt(nb++, mtx.compose(vpos.set(x, 0.02, z), quat.identity(), vscl.set(1.8, 1, 1.2)));
+    whaleI += 1;
   });
 
   // critters

@@ -78,6 +78,12 @@ export const move = defineMove({
       body.pos = { x: body.pos.x, y: body.pos.y, z: before.z + dz };
     } else {
       slide(body, delta, ctx);
+      // Wade: never sink under the water plane when leaving height tiles (open ocean).
+      if (body.pos.z < 0.15) {
+        body.pos = { x: body.pos.x, y: body.pos.y, z: 0.15 };
+        vz = 0;
+        body.grounded = true;
+      }
     }
     body.vel = {
       x: delta.x / dt,
