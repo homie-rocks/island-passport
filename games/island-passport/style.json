@@ -2,21 +2,21 @@
   "v": 1,
   "palette": {
     "bg": "#c5dde8",
-    "ink": "#1a2f33",
-    "accent": "#e8a04a",
+    "ink": "#0f2438",
+    "accent": "#d99b26",
     "accent2": "#2a8f7a",
     "danger": "#c45c4a",
     "good": "#4d9a6a",
-    "gold": "#f0c56a",
+    "gold": "#d99b26",
     "ramp": [
       "#7eb8c9",
       "#c5dde8",
-      "#f4ecd8",
+      "#f8f4ea",
       "#6cb88a",
       "#2a8f7a",
       "#1e5e52",
-      "#0d4a44",
-      "#f0c56a",
+      "#0f2438",
+      "#d99b26",
       "#e8a04a",
       "#c97b3a",
       "#8b6f55",
@@ -34,7 +34,7 @@
   "light": {
     "time": "golden",
     "key": [-0.45, -1, -0.3],
-    "intensity": 2.15,
+    "intensity": 2.25,
     "hardness": 0.38,
     "sky": "#b8d9ec",
     "ground": "#3d7a52",
@@ -56,9 +56,9 @@
     "atlas": false
   },
   "rev": {
-    "style.palette": 2,
-    "style.ui": 1,
-    "style.light": 2,
+    "style.palette": 3,
+    "style.ui": 2,
+    "style.light": 3,
     "style.camera": 2
   }
 }

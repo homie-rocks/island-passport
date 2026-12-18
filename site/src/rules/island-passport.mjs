@@ -1,5 +1,5 @@
 // Written by `homie-studio build` from this studio's games. Do not edit: the next build writes it again.
-// The rules of games/island-passport, checked and guarded (build 2040363480fd81205afa761e6123df25).
+// The rules of games/island-passport, checked and guarded (build 66dae560219be6a7e837cd0addc0c46f).
 // games/island-passport/src/rules.ts
 import * as __homie2 from "@homie-rocks/studio/rules/guard";
 import { defineRules, f } from "@homie-rocks/studio/rules";
@@ -505,14 +505,14 @@ var rules_default = defineRules({
           __homie2.t("games/island-passport/src/rules.ts", 256);
           const t3 = __homie2.g(towns, ti, __homie2.l("games/island-passport/src/rules.ts", 257));
           __homie2.c(world, "spawn", ["host", {
-            x: __homie2.p(t3.x, __homie2.l("games/island-passport/src/rules.ts", 258)) + 1.2,
-            y: __homie2.p(t3.y, __homie2.l("games/island-passport/src/rules.ts", 258)) - 0.8,
+            x: __homie2.p(t3.x, __homie2.l("games/island-passport/src/rules.ts", 259)) + 0.4,
+            y: __homie2.p(t3.y, __homie2.l("games/island-passport/src/rules.ts", 259)) + 2.4,
             z: 0
           }, {
             role: ti % 4,
             town: ti,
             line: 0
-          }], __homie2.l("games/island-passport/src/rules.ts", 258));
+          }], __homie2.l("games/island-passport/src/rules.ts", 259));
         }
         const whaleHomes = [{
           x: 105,
@@ -530,9 +530,9 @@ var rules_default = defineRules({
           x: 55,
           y: 170
         }];
-        for (let w3 = 0; w3 < __homie2.p(whaleHomes.length, __homie2.l("games/island-passport/src/rules.ts", 272)); w3++) {
-          __homie2.t("games/island-passport/src/rules.ts", 272);
-          const home = __homie2.g(whaleHomes, w3, __homie2.l("games/island-passport/src/rules.ts", 273));
+        for (let w3 = 0; w3 < __homie2.p(whaleHomes.length, __homie2.l("games/island-passport/src/rules.ts", 273)); w3++) {
+          __homie2.t("games/island-passport/src/rules.ts", 273);
+          const home = __homie2.g(whaleHomes, w3, __homie2.l("games/island-passport/src/rules.ts", 274));
           __homie2.c(world, "spawn", ["whale", {
             x: home.x,
             y: home.y,
@@ -541,18 +541,18 @@ var rules_default = defineRules({
             homeX: home.x,
             homeY: home.y,
             phase: w3 * 1.7
-          }], __homie2.l("games/island-passport/src/rules.ts", 274));
+          }], __homie2.l("games/island-passport/src/rules.ts", 275));
         }
         for (let c3 = 0; c3 < 8; c3++) {
-          __homie2.t("games/island-passport/src/rules.ts", 278);
-          const t3 = __homie2.g(towns, c3 % Math.max(1, __homie2.p(towns.length, __homie2.l("games/island-passport/src/rules.ts", 279))), __homie2.l("games/island-passport/src/rules.ts", 279)) || {
+          __homie2.t("games/island-passport/src/rules.ts", 279);
+          const t3 = __homie2.g(towns, c3 % Math.max(1, __homie2.p(towns.length, __homie2.l("games/island-passport/src/rules.ts", 280))), __homie2.l("games/island-passport/src/rules.ts", 280)) || {
             x: 80,
             y: 100,
             z: 0
           };
           const species = c3 % 3;
-          const hx = __homie2.p(t3.x, __homie2.l("games/island-passport/src/rules.ts", 281)) + (species === 2 ? -18 : 3);
-          const hy = __homie2.p(t3.y, __homie2.l("games/island-passport/src/rules.ts", 282)) + (species === 2 ? 8 : -4);
+          const hx = __homie2.p(t3.x, __homie2.l("games/island-passport/src/rules.ts", 282)) + (species === 2 ? -18 : 3);
+          const hy = __homie2.p(t3.y, __homie2.l("games/island-passport/src/rules.ts", 283)) + (species === 2 ? 8 : -4);
           __homie2.c(world, "spawn", ["critter", {
             x: hx,
             y: hy,
@@ -562,7 +562,7 @@ var rules_default = defineRules({
             homeX: hx,
             homeY: hy,
             phase: c3 * 0.9
-          }], __homie2.l("games/island-passport/src/rules.ts", 283));
+          }], __homie2.l("games/island-passport/src/rules.ts", 284));
         }
       }
     }

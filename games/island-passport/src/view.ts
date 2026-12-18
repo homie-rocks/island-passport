@@ -1,10 +1,10 @@
 // Island Passport view: third-person sandbox — walk / drive / bike / boat / surf / seaplane,
 // venue hosts, whales & wildlife, live Enjoy world feed. Presentation only; rules own outcomes.
 import {
-  AmbientLight, BoxGeometry, BufferAttribute, Color, ConeGeometry, CylinderGeometry,
+  ACESFilmicToneMapping, AmbientLight, BoxGeometry, BufferAttribute, Color, ConeGeometry, CylinderGeometry,
   DirectionalLight, DoubleSide, DynamicDrawUsage, Euler, Fog, Group,
   HemisphereLight, InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
-  MeshStandardMaterial, NoToneMapping, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion,
+  MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion,
   RepeatWrapping, RingGeometry, Scene, SphereGeometry, Vector3, WebGLRenderer, type Material,
 } from 'three';
 import { createModels, stylize } from '@homie-rocks/studio/assets';
@@ -17,8 +17,9 @@ import { createGameAudio } from './audio';
 import { applySky, loadTerrainTextures, loadTownBadge, publicUrl, slotPath } from './media';
 import {
   MAP_W, MAP_H, XZ, LOOK, mixHex, buildLandMesh, buildWater, animateWater, buildTownCluster,
-  buildHighway, scatterTrees, scatterBoulders, makeOrca, makeExplorerStandIn, hostLabel,
-  cullLandmarkTags, sampleTownHeight,
+  buildHighway, scatterTrees, scatterBoulders, scatterDriftwood, makeOrca, makeExplorerStandIn, hostLabel,
+  cullLandmarkTags, sampleTownHeight, applyTerrainSplat, makeVehicle, animateExplorer, makeWakeRibbon,
+  swayTrees, buildHorizonSilhouettes, deoverlapLabels,
 } from './world-look';
 import styleFile from '../style.json';
 import mapFile from '../map/main.json';
@@ -30,8 +31,8 @@ const R_AV = 0.44;
 const HERO_M = 1.7;
 const MAX_SLOTS = 16;
 const T = room.tune as Record<string, number>;
-const MODE_NAMES = ['Walk', 'Drive', 'Bike', 'Boat', 'Surf', 'Fly'] as const;
-const MODE_FR = ['Marche', 'Auto', 'Vélo', 'Bateau', 'Surf', 'Vol'] as const;
+const MODE_NAMES = ['Walk', 'Car', 'Bike', 'Boat', 'Surf', 'Seaplane'] as const;
+const MODE_FR = ['Marche', 'Auto', 'Vélo', 'Bateau', 'Surf', 'Hydravion'] as const;
 const HOST_ROLES = ['Shop', 'Café', 'Guide', 'Event'] as const;
 const HOST_ROLES_FR = ['Boutique', 'Café', 'Guide', 'Événement'] as const;
 const TOWN_NAMES = [
@@ -69,6 +70,15 @@ const CAM = { pitch: 32, distance: 9, fov: 48, ...(STYLE.camera ?? {}) };
 const FONT_DISPLAY = STYLE.fonts?.display ? `"${STYLE.fonts.display}", system-ui, sans-serif` : 'system-ui, sans-serif';
 const FONT_BODY = STYLE.fonts?.body ? `"${STYLE.fonts.body}", system-ui, sans-serif` : 'system-ui, sans-serif';
 
+/** High-contrast PNW coastal HUD palette (WCAG-friendly). */
+const HUD = {
+  navy: '#0f2438',
+  parchment: '#f8f4ea',
+  cedar: '#d99b26',
+  seafoam: '#2a8f7a',
+  ink: '#0f2438',
+  muted: '#3d5568',
+};
 const COL = {
   sky: LIGHT.sky ?? PAL.bg,
   meadow: LOOK.meadow,
@@ -77,8 +87,8 @@ const COL = {
   waterDeep: LOOK.waterDeep,
   sand: LOOK.sand,
   town: PAL.gold,
-  ink: PAL.ink,
-  paper: mixHex(PAL.bg, '#ffffff', 0.55),
+  ink: HUD.ink,
+  paper: HUD.parchment,
   shadow: '#1a2f33',
 };
 
@@ -96,19 +106,26 @@ function setLang(l: 'en' | 'fr'): void {
 }
 const copy = {
   en: {
-    title: 'Island Passport', stamps: 'stamps', mode: 'Mode', interact: 'Interact', jump: 'Jump',
-    nearHost: 'Press E / Interact to greet', nearTown: 'Press E to stamp this town',
+    title: 'Island Passport', stamp: 'stamp', stamps: 'stamps', mode: 'Mode', interact: 'Interact', jump: 'Jump',
+    nearHost: 'Press E / Interact to greet', nearHostTouch: 'Tap Interact to greet',
+    nearTown: 'Press E to stamp this town', nearTownTouch: 'Tap Interact to stamp',
     live: 'Live on the Island', loading: 'Raising the Island…', whale: 'Whale!', stamped: 'Stamp earned!',
     checkin: 'Check in', venues: 'venues', events: 'events',
+    passport: 'Passport', explorer: 'Explorer', setWaypoint: 'Set Waypoint', travel: 'Travel Modes',
+    close: 'Close',
   },
   fr: {
-    title: 'Passeport de l’île', stamps: 'tampons', mode: 'Mode', interact: 'Interagir', jump: 'Sauter',
-    nearHost: 'E / Interagir pour saluer', nearTown: 'E pour tamponner cette ville',
+    title: 'Passeport de l’île', stamp: 'tampon', stamps: 'tampons', mode: 'Mode', interact: 'Interagir', jump: 'Sauter',
+    nearHost: 'E / Interagir pour saluer', nearHostTouch: 'Touchez Interagir pour saluer',
+    nearTown: 'E pour tamponner cette ville', nearTownTouch: 'Touchez Interagir pour tamponner',
     live: 'En direct sur l’île', loading: 'On lève l’île…', whale: 'Baleine!', stamped: 'Tampon gagné!',
     checkin: 'Je suis ici', venues: 'lieux', events: 'événements',
+    passport: 'Passeport', explorer: 'Explorateur', setWaypoint: 'Point de route', travel: 'Modes de voyage',
+    close: 'Fermer',
   },
 };
 const t = (k: keyof typeof copy.en): string => copy[lang][k];
+const stampWord = (n: number): string => (n === 1 ? t('stamp') : t('stamps'));
 const modeLabel = (m: number): string => (lang === 'fr' ? MODE_FR : MODE_NAMES)[Math.max(0, Math.min(5, m | 0))]!;
 const roleLabel = (r: number): string => (lang === 'fr' ? HOST_ROLES_FR : HOST_ROLES)[Math.max(0, Math.min(3, r | 0))]!;
 
@@ -125,10 +142,11 @@ void (async () => {
     } catch { /* */ }
     return '';
   })();
+  // Prefer bundled world.json first (preview / offline), then live Enjoy API — avoids 404 console noise.
   const urls = [
-    origin ? `${origin}/api/custom/world` : '',
     './data/world.json',
     '../data/world.json',
+    origin ? `${origin}/api/custom/world` : '',
     origin ? `${origin}/api/public/world` : '',
     'https://www.enjoyvancouverisland.com/api/public/world',
   ].filter(Boolean);
@@ -148,10 +166,14 @@ const me = { x: 112, y: 137, h: 0, has: false, mode: 0, stamps: 0, nearHost: fal
 const poses = new Map<string, Entity>();
 const drawn = new Map<string, { id: string; seat: number; x: number; y: number; h: number; mode: number; stamps: number; bot: boolean }>();
 const sparksFx: { x: number; y: number; h: number; vx: number; vy: number; vh: number; at: number; life: number }[] = [];
-const toast = { text: '', at: 0 };
+const toast = { text: '', at: 0, town: -1 };
 let frames = 0;
 let firstSnapAt = 0;
 let playableAt = 0;
+let passportOpen = false;
+let waypoint: { x: number; y: number; label: string } | null = null;
+const stampedTowns = new Set<number>();
+let waveUntil = 0;
 
 function updateView(): void {
   const v = moveVector();
@@ -204,14 +226,20 @@ room.on('sparkle', (e) => {
   audio.play('audio.sfx.discovery', { volume: 0.9 });
   const at = (e as { at?: { x: number; y: number } }).at;
   if (at) burst(at.x, at.y, 0.4);
+  const town = Number((e as { town?: number }).town);
+  if (Number.isFinite(town) && town >= 0) stampedTowns.add(town);
   toast.text = t('stamped');
   toast.at = performance.now();
+  toast.town = Number.isFinite(town) ? town : me.nearTown;
 });
 room.on('hello', () => {
   audio.play('audio.sfx.stamp', { volume: 0.8 });
   audio.voice('voice.guide.stamp', lang);
   toast.text = t('stamped');
   toast.at = performance.now();
+  toast.town = me.nearTown;
+  waveUntil = performance.now() + 1200;
+  if (me.nearTown >= 0) stampedTowns.add(me.nearTown);
 });
 room.on('breach', (e) => {
   audio.play('audio.sfx.whale', { volume: 0.7, pitch: 0.95 + Math.random() * 0.1 });
@@ -234,11 +262,17 @@ function burst(x: number, y: number, h: number): void {
 const keys = new Set<string>();
 const pending = { jump: false, interact: false, mode: false };
 addEventListener('keydown', (e) => {
-  if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyE', 'KeyV', 'KeyQ'].includes(e.code)) e.preventDefault();
+  if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyE', 'KeyV', 'KeyQ', 'KeyP', 'Tab'].includes(e.code)) e.preventDefault();
   if (e.code === 'Space' && !keys.has('Space')) pending.jump = true;
   if (e.code === 'KeyE' && !keys.has('KeyE')) pending.interact = true;
   if ((e.code === 'KeyV' || e.code === 'KeyQ') && !keys.has(e.code)) pending.mode = true;
   if (e.code === 'KeyL' && !keys.has('KeyL')) setLang(lang === 'en' ? 'fr' : 'en');
+  if ((e.code === 'KeyP' || e.code === 'Tab') && !keys.has(e.code)) passportOpen = !passportOpen;
+  if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3' || e.code === 'Digit4' || e.code === 'Digit5' || e.code === 'Digit6') {
+    // Cycle toward requested mode via mode presses (rules owns mode)
+    const want = Number(e.code.slice(-1)) - 1;
+    if (want !== me.mode) pending.mode = true;
+  }
   keys.add(e.code);
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
@@ -248,22 +282,47 @@ const stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0, active: false };
 const canvas = document.getElementById('c') as HTMLCanvasElement;
 const hudCanvas = document.getElementById('hud') as HTMLCanvasElement;
 const ctx = hudCanvas.getContext('2d') as CanvasRenderingContext2D;
-type BtnId = 'jump' | 'interact' | 'mode';
+type BtnId = 'jump' | 'interact' | 'mode' | 'passport';
 const buttons: { id: BtnId; x: number; y: number; r: number; at: number }[] = [];
 let touched = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch { return false; } })();
 const buttonAt = (x: number, y: number) => buttons.find((b) => Math.hypot(x - b.x, y - b.y) <= b.r * 1.15) ?? null;
+const passportHit = { x: 0, y: 0, w: 0, h: 0 };
+const drawerHits: { id: string; x: number; y: number; w: number; h: number; kind: 'close' | 'waypoint' | 'mode'; mode?: number; wx?: number; wy?: number; label?: string }[] = [];
+
+function hitDrawer(x: number, y: number) {
+  return drawerHits.find((h) => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) ?? null;
+}
 
 canvas.addEventListener('pointerdown', (e) => {
+  const hx = e.clientX; const hy = e.clientY;
+  if (passportOpen) {
+    const hit = hitDrawer(hx, hy);
+    if (hit) {
+      if (hit.kind === 'close') passportOpen = false;
+      else if (hit.kind === 'waypoint' && hit.wx !== undefined && hit.wy !== undefined) {
+        waypoint = { x: hit.wx, y: hit.wy, label: hit.label ?? '' };
+        passportOpen = false;
+      } else if (hit.kind === 'mode') {
+        pending.mode = true;
+      }
+      return;
+    }
+  }
+  if (hx >= passportHit.x && hx <= passportHit.x + passportHit.w && hy >= passportHit.y && hy <= passportHit.y + passportHit.h) {
+    passportOpen = !passportOpen;
+    return;
+  }
   if (e.pointerType === 'mouse') {
-    if (e.button === 0) pending.interact = true;
+    if (e.button === 0 && !passportOpen) pending.interact = true;
     return;
   }
   touched = true;
-  const b = buttonAt(e.clientX, e.clientY);
+  const b = buttonAt(hx, hy);
   if (b) {
     b.at = performance.now();
     if (b.id === 'jump') pending.jump = true;
     else if (b.id === 'interact') pending.interact = true;
+    else if (b.id === 'passport') passportOpen = !passportOpen;
     else pending.mode = true;
     return;
   }
@@ -359,7 +418,8 @@ for (const k of Object.keys(PROP_FILES) as PropKey[]) void loadProp(k);
 
 /* ------------------------------------------------------------------ renderer */
 const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.toneMapping = NoToneMapping;
+renderer.toneMapping = ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
 const scene = new Scene();
 scene.background = new Color(COL.sky);
 scene.fog = new Fog(mixHex(COL.sky, '#cfe6f4', 0.25), 70, 200);
@@ -388,17 +448,13 @@ const heightTiles = (mapFile as { heightTiles: { at: number[]; size: number[]; h
 const landMesh = buildLandMesh(heightTiles, STYLE_DRAW, REAL_SHADOWS);
 scene.add(landMesh);
 void loadTerrainTextures().then((tex) => {
-  if (!(landMesh.material instanceof MeshLambertMaterial)) return;
-  // Grass is the dominant island cover; sand/rock remain in vertex colours near coasts/peaks.
-  if (tex.grass) {
-    tex.grass.wrapS = tex.grass.wrapT = RepeatWrapping;
-    tex.grass.repeat.set(1, 1); // UVs already tiled in the mesh
-    tex.grass.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() ?? 4);
-    landMesh.material.map = tex.grass;
-    landMesh.material.color.set('#ffffff'); // let the map + vertex colours drive tint
-    landMesh.material.vertexColors = true;
-    landMesh.material.needsUpdate = true;
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() ?? 4);
+  for (const t of [tex.grass, tex.rock, tex.sand]) {
+    if (!t) continue;
+    t.wrapS = t.wrapT = RepeatWrapping;
+    t.anisotropy = aniso;
   }
+  applyTerrainSplat(landMesh, tex);
 });
 
 const townBadgeImgs: (HTMLImageElement | null)[] = TOWN_NAMES.map(() => null);
@@ -419,6 +475,7 @@ const water = waterBuilt.mesh;
 const waterGeo = waterBuilt.geo;
 const waterRest = waterBuilt.base;
 const foamStrip = waterBuilt.foam;
+const waterMat = waterBuilt.material;
 scene.add(water, foamStrip);
 
 /* stylized coastal towns + highway + forest */
@@ -426,6 +483,7 @@ const townGroup = new Group();
 scene.add(townGroup);
 const townBeacons: (Mesh | null)[] = [];
 const townHeights: number[] = [];
+const lighthouseBeams: Mesh[] = [];
 {
   const towns = (mapFile as { spots: { towns: number[][] } }).spots.towns;
   const liveEvents = new Set((worldFeed.events ?? []).map((e) => e.venueId).filter(Boolean));
@@ -438,11 +496,25 @@ const townHeights: number[] = [];
     townGroup.add(built.root);
     townBeacons.push(built.beacon);
     townHeights.push(built.height + ground);
+    built.root.traverse((o) => {
+      if (o.name === 'lighthouseBeam' && (o as Mesh).isMesh) lighthouseBeams.push(o as Mesh);
+    });
   }
   scene.add(buildHighway(towns, STYLE_DRAW));
-  scene.add(scatterTrees(heightTiles, STYLE_DRAW, REAL_SHADOWS, 240));
   scene.add(scatterBoulders(heightTiles, STYLE_DRAW, REAL_SHADOWS, 90));
+  scene.add(scatterDriftwood(heightTiles, STYLE_DRAW, 36));
+  scene.add(buildHorizonSilhouettes(STYLE_DRAW));
 }
+const treeField = scatterTrees(heightTiles, STYLE_DRAW, REAL_SHADOWS, 260);
+scene.add(treeField.canopy, treeField.trunks);
+
+/* Waypoint sky beacon */
+const waypointBeacon = new Mesh(
+  new CylinderGeometry(0.35, 0.85, 18, 8, 1, true),
+  new MeshBasicMaterial({ color: '#f0c56a', transparent: true, opacity: 0.35, depthWrite: false, side: DoubleSide }),
+);
+waypointBeacon.visible = false;
+scene.add(waypointBeacon);
 
 /* soft discs for shadows */
 const shadowMat = new MeshBasicMaterial({ color: COL.shadow, transparent: true, opacity: 0.28, depthWrite: false });
@@ -525,45 +597,32 @@ function ensureVehicle(h: Hero, mode: number): void {
   if (h.vehicleMode === mode) return;
   if (h.vehicle) { h.root.remove(h.vehicle); h.vehicle = null; }
   h.vehicleMode = mode;
-  const key = vehicleKey(mode);
-  // Always keep the explorer visible (standing, seated on vehicle, or riding board).
   h.body.visible = true;
-  if (!key) { h.body.position.set(0, 0, 0); return; }
-  const g = new Group();
+  if (mode === 0) { h.body.position.set(0, 0, 0); return; }
+  const accent = mode === 5 ? '#c43c3c' : mode === 4 ? PAL.accent2 : mode === 2 ? PAL.accent : mode === 3 ? LOOK.timber : '#c45c4a';
+  const g = makeVehicle(mode, accent);
+  // Wake ribbon for watercraft
+  if (mode === 3 || mode === 4 || mode === 5) {
+    const wake = makeWakeRibbon();
+    wake.name = 'wake';
+    g.add(wake);
+  }
+  g.traverse((o) => {
+    const mesh = o as Mesh;
+    if (mesh.isMesh) { mesh.castShadow = REAL_SHADOWS; stylize(mesh, STYLE_DRAW); }
+  });
   h.vehicle = g;
   h.root.add(g);
   if (mode === 1) h.body.position.set(0, 0.55, 0);
-  else if (mode === 2) h.body.position.set(0, 0.4, 0);
-  else if (mode === 3 || mode === 4) h.body.position.set(0, 0.45, 0);
-  else if (mode === 5) h.body.position.set(0, 0.7, 0);
+  else if (mode === 2) h.body.position.set(0, 0.55, 0);
+  else if (mode === 3 || mode === 4) h.body.position.set(0, 0.5, 0);
+  else if (mode === 5) h.body.position.set(0, 0.95, 0);
   else h.body.position.set(0, 0, 0);
-  const proxy = new Mesh(
-    mode === 5 ? new ConeGeometry(0.6, 2.2, 6) : mode >= 3 ? new BoxGeometry(1.8, 0.4, 0.9) : new BoxGeometry(1.6, 0.55, 0.9),
-    new MeshLambertMaterial({ color: mode === 5 ? PAL.accent2 : mode >= 3 ? '#4a7a9a' : mode === 2 ? PAL.accent : '#c45c4a' }),
-  );
-  proxy.position.y = mode === 5 ? 0.8 : 0.35;
-  if (mode === 4) proxy.rotation.z = 0.25;
-  if (mode === 5) proxy.rotation.x = Math.PI / 2;
-  stylize(proxy, STYLE_DRAW);
-  g.add(proxy);
-  void loadProp(key).then((ok) => {
-    if (!ok || h.vehicle !== g) return;
-    void models.load(`./models/${PROP_FILES[key]}.glb`, { budget: PROP_BUDGET }).then((m) => {
-      if (h.vehicle !== g) return;
-      const root = m.scene.clone(true);
-      root.scale.setScalar(mode === 2 ? 0.55 : mode === 5 ? 0.7 : 0.85);
-      root.position.y = mode === 5 ? 0.4 : 0;
-      if (mode === 4) root.rotation.z = 0.2;
-      root.traverse((o) => { const mesh = o as Mesh; if (mesh.isMesh) { mesh.castShadow = REAL_SHADOWS; stylize(mesh, STYLE_DRAW); } });
-      g.clear();
-      g.add(root);
-    }).catch(() => { /* keep proxy */ });
-  });
+  void vehicleKey(mode); // keep prop pipeline warm for future GLB drop-ins
 }
 
-function poseHero(h: Hero, at: { x: number; y: number; h: number; mode: number }, dt: number, pose: Entity | undefined): void {
+function poseHero(h: Hero, at: { x: number; y: number; h: number; mode: number }, dt: number, pose: Entity | undefined, tNow: number, isSelf: boolean): void {
   const [x, z] = XZ(at.x, at.y);
-  // Keep avatars visibly above the water plane in every mode (walk wade, boat, surf, fly).
   const floor = at.mode === 5 ? Math.max(at.h, 2.5) : Math.max(at.h, at.mode >= 3 ? 0.35 : 0.18);
   h.root.position.set(x, floor, z);
   h.body.visible = true;
@@ -575,9 +634,30 @@ function poseHero(h: Hero, at: { x: number; y: number; h: number; mode: number }
   h.px = at.x; h.py = at.y; h.ph = at.h;
   if (pose) h.yaw = Math.atan2(pose.heading.x, pose.heading.y);
   h.root.rotation.y = h.yaw;
+  // Banking lean for bike / boat / plane
+  const lean = Math.max(-0.25, Math.min(0.25, (pose?.heading.x ?? 0) * 0.08));
+  if (at.mode === 2 || at.mode === 3 || at.mode === 5) h.root.rotation.z = lean;
+  else h.root.rotation.z = 0;
   ensureVehicle(h, at.mode);
+  // Spin wheels / prop
+  if (h.vehicle) {
+    h.vehicle.traverse((o) => {
+      if (o.name === 'wheel') o.rotation.x += h.speed * dt * 2.2;
+      if (o.name === 'prop') o.rotation.x += dt * 28;
+      if (o.name === 'wake') {
+        o.visible = h.speed > 1.2 && at.mode >= 3;
+        const mat = (o as Mesh).material as MeshBasicMaterial;
+        if (mat) mat.opacity = Math.min(0.55, 0.2 + h.speed * 0.04);
+      }
+    });
+  }
+  // Articulated stand-in animation
+  if (h.stand) {
+    const figure = h.stand.children[0] as Group | undefined;
+    if (figure) animateExplorer(figure, tNow, at.mode === 0 ? h.speed : 0, isSelf && tNow < waveUntil);
+  }
   const c = h.char;
-  if (!c) { if (h.stand) h.stand.rotation.y = 0; return; }
+  if (!c) return;
   c.face(0, dt);
   const moving = at.mode === 0 || at.mode === 2;
   c.move(moving ? Math.min(h.speed, 8) : 0);
@@ -693,32 +773,167 @@ function onScreen(x: number, y: number, h: number, cw: number, ch: number): { x:
   return { x: ((v3.x + 1) / 2) * cw, y: ((1 - v3.y) / 2) * ch, ok: v3.z < 1 && v3.z > -1 };
 }
 
-function paper(x: number, y: number, w: number, h: number, r = 12): void {
-  ctx.fillStyle = COL.paper;
-  ctx.strokeStyle = 'rgba(26,47,51,0.12)';
-  ctx.lineWidth = 1;
+function paper(x: number, y: number, w: number, h: number, r = 12, fill = COL.paper): void {
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = 'rgba(15,36,56,0.18)';
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   ctx.fill(); ctx.stroke();
 }
 
+function drawPassportDrawer(cw: number, ch: number, phone: boolean): void {
+  drawerHits.length = 0;
+  const w = Math.min(phone ? cw - 24 : 420, cw - 24);
+  const h = Math.min(phone ? ch * 0.72 : 520, ch - 40);
+  const x = (cw - w) / 2;
+  const y = (ch - h) / 2;
+  ctx.fillStyle = 'rgba(15,36,56,0.45)';
+  ctx.fillRect(0, 0, cw, ch);
+  paper(x, y, w, h, 18, HUD.parchment);
+  ctx.fillStyle = HUD.navy;
+  ctx.font = `700 ${phone ? 20 : 24}px ${FONT_DISPLAY}`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText(t('passport'), x + 20, y + 18);
+  // Close
+  const cx = x + w - 44; const cy = y + 16;
+  paper(cx, cy, 28, 28, 8, '#ffffff');
+  ctx.fillStyle = HUD.navy;
+  ctx.font = `700 14px ${FONT_BODY}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('✕', cx + 14, cy + 14);
+  drawerHits.push({ id: 'close', x: cx, y: cy, w: 28, h: 28, kind: 'close' });
+
+  // Stamp badges row
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.font = `700 13px ${FONT_BODY}`;
+  ctx.fillStyle = HUD.muted;
+  ctx.fillText(`${me.stamps} ${stampWord(me.stamps)}`, x + 20, y + 52);
+  const badgeKeys = ['victoria', 'nanaimo', 'tofino'] as const;
+  for (let i = 0; i < badgeKeys.length; i++) {
+    const idx = TOWN_NAMES.findIndex((n) => n.toLowerCase() === badgeKeys[i]);
+    const bx = x + 20 + i * 72;
+    const by = y + 78;
+    const earned = stampedTowns.has(idx) || (idx >= 0 && idx < me.stamps);
+    const img = idx >= 0 ? townBadgeImgs[idx] : null;
+    ctx.globalAlpha = earned ? 1 : 0.35;
+    if (img) ctx.drawImage(img, bx, by, 56, 56);
+    else {
+      ctx.fillStyle = HUD.seafoam;
+      ctx.beginPath(); ctx.arc(bx + 28, by + 28, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = HUD.parchment;
+      ctx.font = `700 10px ${FONT_BODY}`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText((TOWN_NAMES[idx] ?? '').slice(0, 8), bx + 28, by + 28);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Travel mode dock
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillStyle = HUD.navy;
+  ctx.font = `700 13px ${FONT_BODY}`;
+  ctx.fillText(t('travel'), x + 20, y + 150);
+  const modes = MODE_NAMES;
+  for (let i = 0; i < modes.length; i++) {
+    const mx = x + 20 + (i % 3) * ((w - 40) / 3);
+    const my = y + 175 + Math.floor(i / 3) * 44;
+    const active = me.mode === i;
+    paper(mx, my, (w - 52) / 3, 36, 10, active ? HUD.cedar : '#ffffff');
+    ctx.fillStyle = active ? HUD.navy : HUD.muted;
+    ctx.font = `700 12px ${FONT_BODY}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(modeLabel(i), mx + (w - 52) / 6, my + 18);
+    drawerHits.push({ id: `mode-${i}`, x: mx, y: my, w: (w - 52) / 3, h: 36, kind: 'mode', mode: i });
+  }
+
+  // Live venues / events from EnjoyVancouverIsland
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillStyle = HUD.navy;
+  ctx.font = `700 13px ${FONT_BODY}`;
+  ctx.fillText(t('explorer'), x + 20, y + 275);
+  const towns = (mapFile as { spots: { towns: number[][] } }).spots.towns;
+  const venues = (worldFeed.venues ?? []).slice(0, phone ? 4 : 6);
+  let row = 0;
+  if (venues.length === 0) {
+    // Fallback: town waypoints
+    for (let i = 0; i < Math.min(towns.length, phone ? 4 : 6); i++) {
+      const ty = y + 300 + row * 36;
+      paper(x + 20, ty, w - 40, 32, 8, '#ffffff');
+      ctx.fillStyle = HUD.ink;
+      ctx.font = `600 12px ${FONT_BODY}`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(TOWN_NAMES[i] ?? 'Town', x + 32, ty + 16);
+      ctx.fillStyle = HUD.seafoam;
+      ctx.textAlign = 'right';
+      ctx.fillText(t('setWaypoint'), x + w - 32, ty + 16);
+      drawerHits.push({
+        id: `wp-${i}`, x: x + 20, y: ty, w: w - 40, h: 32, kind: 'waypoint',
+        wx: towns[i]![0], wy: towns[i]![1], label: TOWN_NAMES[i],
+      });
+      row += 1;
+    }
+  } else {
+    for (const v of venues) {
+      const ty = y + 300 + row * 36;
+      if (ty + 32 > y + h - 16) break;
+      paper(x + 20, ty, w - 40, 32, 8, '#ffffff');
+      ctx.fillStyle = HUD.ink;
+      ctx.font = `600 12px ${FONT_BODY}`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      const name = (v.name ?? 'Venue').slice(0, phone ? 22 : 32);
+      ctx.fillText(name, x + 32, ty + 16);
+      // Map venue to nearest town spot for waypoint
+      let best = 0; let bestD = Infinity;
+      for (let i = 0; i < towns.length; i++) {
+        const d = Math.hypot((towns[i]![0] ?? 0) - me.x, (towns[i]![1] ?? 0) - me.y);
+        // Prefer town name match
+        const townName = (v.town ?? '').toLowerCase();
+        if (townName && TOWN_NAMES[i]?.toLowerCase().includes(townName.slice(0, 5))) {
+          best = i; bestD = 0; break;
+        }
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      ctx.fillStyle = HUD.seafoam;
+      ctx.textAlign = 'right';
+      ctx.fillText('→', x + w - 32, ty + 16);
+      drawerHits.push({
+        id: `venue-${row}`, x: x + 20, y: ty, w: w - 40, h: 32, kind: 'waypoint',
+        wx: towns[best]![0], wy: towns[best]![1], label: v.name ?? TOWN_NAMES[best],
+      });
+      row += 1;
+    }
+  }
+}
+
 function drawHud(cw: number, ch: number, phone: boolean, tNow: number): void {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
-
-  // top-left status
   const pad = phone ? 12 : 18;
-  paper(pad, pad + (phone ? 8 : 4), phone ? 168 : 210, phone ? 64 : 72, 14);
-  ctx.fillStyle = COL.ink;
+  const safeBottom = phone ? 24 : 14;
+
+  // top-left status — deep navy text on parchment
+  paper(pad, pad + (phone ? 8 : 4), phone ? 178 : 220, phone ? 64 : 72, 14);
+  ctx.fillStyle = HUD.navy;
   ctx.font = `700 ${phone ? 16 : 20}px ${FONT_DISPLAY}`;
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   ctx.fillText(t('title'), pad + 14, pad + (phone ? 16 : 14));
   ctx.font = `600 ${phone ? 13 : 14}px ${FONT_BODY}`;
-  ctx.fillStyle = mixHex(COL.ink, PAL.accent2, 0.35);
-  ctx.fillText(`${me.stamps} ${t('stamps')} · ${modeLabel(me.mode)}`, pad + 14, pad + (phone ? 40 : 42));
+  ctx.fillStyle = HUD.muted;
+  ctx.fillText(`${me.stamps} ${stampWord(me.stamps)} · ${modeLabel(me.mode)}`, pad + 14, pad + (phone ? 40 : 42));
 
-  // live feed chip — sit under passport card so it never fights Chat/Share
+  // Passport book button
+  const pbX = pad + (phone ? 186 : 232);
+  const pbY = pad + (phone ? 12 : 10);
+  paper(pbX, pbY, phone ? 44 : 52, phone ? 36 : 40, 12, HUD.cedar);
+  ctx.fillStyle = HUD.navy;
+  ctx.font = `700 ${phone ? 11 : 12}px ${FONT_BODY}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('P', pbX + (phone ? 22 : 26), pbY + (phone ? 18 : 20));
+  passportHit.x = pbX; passportHit.y = pbY; passportHit.w = phone ? 44 : 52; passportHit.h = phone ? 36 : 40;
+
+  // live feed chip
   if (worldReady) {
     const venues = worldFeed.venues?.length ?? 0;
     const events = worldFeed.events?.length ?? 0;
@@ -726,151 +941,181 @@ function drawHud(cw: number, ch: number, phone: boolean, tNow: number): void {
     ctx.font = `600 ${phone ? 11 : 12}px ${FONT_BODY}`;
     const tw = Math.min(cw * 0.55, ctx.measureText(chip).width + 24);
     paper(pad, pad + (phone ? 80 : 86), tw, 28, 14);
-    ctx.fillStyle = PAL.accent2;
+    ctx.fillStyle = HUD.seafoam;
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(chip, pad + 12, pad + (phone ? 94 : 100));
   }
 
-  // prompt near town/host
-  if (me.has && (me.nearHost || me.nearTown >= 0)) {
-    const msg = me.nearHost ? t('nearHost') : t('nearTown');
+  // Single interact prompt — never overlaps mobile Mode button
+  if (me.has && (me.nearHost || me.nearTown >= 0) && !passportOpen) {
+    const touch = touched || phone;
+    const msg = me.nearHost
+      ? (touch ? t('nearHostTouch') : t('nearHost'))
+      : (touch ? t('nearTownTouch') : t('nearTown'));
     ctx.font = `700 ${phone ? 14 : 16}px ${FONT_BODY}`;
     const tw = ctx.measureText(msg).width + 28;
-    paper(cw / 2 - tw / 2, ch - (phone ? 150 : 88), tw, 36, 18);
-    ctx.fillStyle = PAL.accent;
+    // Phone: sit above the mode/jump cluster; desktop: bottom center
+    const py = phone ? ch - 210 : ch - 88;
+    paper(cw / 2 - tw / 2, py, tw, 36, 18);
+    ctx.fillStyle = HUD.navy;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(msg, cw / 2, ch - (phone ? 132 : 70));
+    ctx.fillText(msg, cw / 2, py + 18);
   }
 
-  // toast (+ town badge when a stamp lands)
-  if (toast.text && tNow - toast.at < 2200) {
-    const u = (tNow - toast.at) / 2200;
-    ctx.globalAlpha = u < 0.15 ? u / 0.15 : u > 0.75 ? (1 - u) / 0.25 : 1;
+  // High-contrast stamp toast (navy on parchment — never pale yellow on white)
+  if (toast.text && tNow - toast.at < 2400) {
+    const u = (tNow - toast.at) / 2400;
+    ctx.globalAlpha = u < 0.12 ? u / 0.12 : u > 0.8 ? (1 - u) / 0.2 : 1;
     ctx.font = `700 ${phone ? 18 : 22}px ${FONT_DISPLAY}`;
     const tw = ctx.measureText(toast.text).width + 36;
-    const badge = me.nearTown >= 0 ? townBadgeImgs[me.nearTown] : null;
+    const badgeIdx = toast.town >= 0 ? toast.town : me.nearTown;
+    const badge = badgeIdx >= 0 ? townBadgeImgs[badgeIdx] : null;
     const badgeSize = badge ? 44 : 0;
-    paper(cw / 2 - (tw + badgeSize) / 2, ch * 0.22, tw + badgeSize, 44, 16);
-    if (badge) ctx.drawImage(badge, cw / 2 - (tw + badgeSize) / 2 + 6, ch * 0.22 + 4, 36, 36);
-    ctx.fillStyle = PAL.gold;
+    const tx = cw / 2 - (tw + badgeSize) / 2;
+    const ty = ch * 0.18;
+    paper(tx, ty, tw + badgeSize, 48, 16, HUD.navy);
+    if (badge) ctx.drawImage(badge, tx + 6, ty + 6, 36, 36);
+    ctx.fillStyle = HUD.parchment;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(toast.text, cw / 2 + badgeSize / 2, ch * 0.22 + 22);
+    ctx.fillText(toast.text, cw / 2 + badgeSize / 2, ty + 24);
     ctx.globalAlpha = 1;
   }
 
-  // lang toggle hint
-  ctx.font = `600 12px ${FONT_BODY}`;
-  ctx.fillStyle = 'rgba(26,47,51,0.55)';
-  ctx.textAlign = 'right';
-  ctx.fillText(lang === 'en' ? 'L · FR' : 'L · EN', cw - pad, ch - (phone ? 18 : 14));
-
-  // minimap / town compass (decluttered navigation for fly + travel)
-  {
-    const size = phone ? 88 : 112;
-    const mx = pad;
-    const my = ch - pad - size - (phone ? 8 : 4);
-    ctx.fillStyle = 'rgba(255,255,255,0.78)';
-    ctx.strokeStyle = 'rgba(26,47,51,0.14)';
-    ctx.lineWidth = 1;
+  // Waypoint compass arrow (screen-edge)
+  if (waypoint && me.has && !passportOpen) {
+    const ang = Math.atan2(waypoint.y - me.y, waypoint.x - me.x);
+    const cx = cw / 2; const cy = ch * 0.12;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(ang - Math.PI / 2 + view3.yaw);
+    ctx.fillStyle = HUD.cedar;
     ctx.beginPath();
-    ctx.roundRect(mx, my, size, size, 14);
-    ctx.fill(); ctx.stroke();
+    ctx.moveTo(0, -16); ctx.lineTo(10, 10); ctx.lineTo(0, 4); ctx.lineTo(-10, 10);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.font = `700 11px ${FONT_BODY}`;
+    ctx.fillStyle = HUD.navy;
+    ctx.textAlign = 'center';
+    ctx.fillText(waypoint.label.slice(0, 18), cx, cy + 28);
+  }
+
+  // lang toggle
+  ctx.font = `600 12px ${FONT_BODY}`;
+  ctx.fillStyle = 'rgba(15,36,56,0.65)';
+  ctx.textAlign = 'right';
+  ctx.fillText(lang === 'en' ? 'L · FR' : 'L · EN', cw - pad, ch - safeBottom);
+
+  // minimap
+  {
+    const size = phone ? 92 : 118;
+    const mx = pad;
+    const my = ch - pad - size - (phone ? 12 : 4);
+    paper(mx, my, size, size, 14, 'rgba(248,244,234,0.92)');
     const towns = (mapFile as { spots: { towns: number[][] } }).spots.towns;
     const sx = (size - 16) / MAP_W;
     const sy = (size - 16) / MAP_H;
-    // water + sparse land silhouette from height tiles
-    ctx.fillStyle = 'rgba(45,184,196,0.28)';
+    ctx.fillStyle = 'rgba(13,61,92,0.35)';
     ctx.fillRect(mx + 8, my + 8, size - 16, size - 16);
-    ctx.fillStyle = 'rgba(47,110,68,0.7)';
-    for (let i = 0; i < heightTiles.length; i += 6) {
+    ctx.fillStyle = 'rgba(47,110,68,0.75)';
+    const step = Math.max(1, Math.floor(heightTiles.length / 400));
+    for (let i = 0; i < heightTiles.length; i += step) {
       const tile = heightTiles[i]!;
       const avg = ((tile.heights[0] ?? 0) + (tile.heights[2] ?? 0)) * 0.5;
       if (avg < 0.12) continue;
       const px = mx + 8 + (tile.at[0] ?? 0) * sx;
       const py = my + 8 + (tile.at[1] ?? 0) * sy;
-      ctx.fillRect(px, py, Math.max(1.2, (tile.size[0] ?? 2) * sx), Math.max(1.2, (tile.size[1] ?? 2) * sy));
+      ctx.fillRect(px, py, Math.max(1.1, (tile.size[0] ?? 1) * sx), Math.max(1.1, (tile.size[1] ?? 1) * sy));
     }
-    ctx.fillStyle = 'rgba(212,180,100,0.95)';
+    ctx.fillStyle = HUD.cedar;
     for (const twn of towns) {
-      const px = mx + 8 + (twn[0] ?? 0) * sx;
-      const py = my + 8 + (twn[1] ?? 0) * sy;
-      ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.arc(mx + 8 + (twn[0] ?? 0) * sx, my + 8 + (twn[1] ?? 0) * sy, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (waypoint) {
+      ctx.strokeStyle = HUD.cedar;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(mx + 8 + waypoint.x * sx, my + 8 + waypoint.y * sy, 4, 0, Math.PI * 2);
+      ctx.stroke();
     }
     if (me.has) {
       const px = mx + 8 + me.x * sx;
       const py = my + 8 + me.y * sy;
-      ctx.fillStyle = PAL.accent;
-      ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
-      // quick-hop compass: nearest town tick
-      let best = -1; let bestD = Infinity;
+      // Heading cone
+      ctx.fillStyle = HUD.cedar;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(view3.yaw);
+      ctx.beginPath();
+      ctx.moveTo(0, -7); ctx.lineTo(4, 5); ctx.lineTo(-4, 5);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.font = `700 9px ${FONT_BODY}`;
+      ctx.fillStyle = HUD.navy;
+      ctx.textAlign = 'left';
+      let nearest = 0; let nd = Infinity;
       for (let i = 0; i < towns.length; i++) {
         const d = Math.hypot((towns[i]![0] ?? 0) - me.x, (towns[i]![1] ?? 0) - me.y);
-        if (d < bestD) { bestD = d; best = i; }
+        if (d < nd) { nd = d; nearest = i; }
       }
-      if (best >= 0) {
-        const twn = towns[best]!;
-        ctx.strokeStyle = PAL.gold;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(mx + 8 + (twn[0] ?? 0) * sx, my + 8 + (twn[1] ?? 0) * sy);
-        ctx.stroke();
-        ctx.font = `700 9px ${FONT_BODY}`;
-        ctx.fillStyle = COL.ink;
-        ctx.textAlign = 'left';
-        ctx.fillText(TOWN_NAMES[best] ?? '', mx + 10, my + 14);
-      }
+      ctx.fillText(TOWN_NAMES[nearest] ?? '', mx + 10, my + 14);
     }
   }
 
-  // touch controls
+  // touch controls — well spaced, safe-area aware
   buttons.length = 0;
   if (touched || phone) {
-    const r = phone ? 30 : 34;
-    const bx = cw - pad - r;
-    const by = ch - pad - r - 8;
+    const r = phone ? 32 : 34;
+    const bx = cw - pad - r - 4;
+    const by = ch - pad - r - (phone ? 20 : 8);
     const defs: { id: BtnId; label: string; ox: number; oy: number }[] = [
       { id: 'jump', label: t('jump'), ox: 0, oy: 0 },
-      { id: 'interact', label: t('interact'), ox: -(r * 2.3), oy: 0 },
-      { id: 'mode', label: t('mode'), ox: -(r * 1.15), oy: -(r * 2.2) },
+      { id: 'interact', label: t('interact'), ox: -(r * 2.45), oy: 0 },
+      { id: 'mode', label: t('mode'), ox: 0, oy: -(r * 2.35) },
+      { id: 'passport', label: 'P', ox: -(r * 2.45), oy: -(r * 2.35) },
     ];
     for (const d of defs) {
       const x = bx + d.ox; const y = by + d.oy;
       buttons.push({ id: d.id, x, y, r, at: 0 });
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(26,47,51,0.18)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = COL.ink;
+      ctx.fillStyle = d.id === 'passport' ? HUD.cedar : 'rgba(248,244,234,0.92)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(15,36,56,0.22)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = HUD.navy;
       ctx.font = `700 ${phone ? 11 : 12}px ${FONT_BODY}`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(d.label, x, y);
     }
-    // stick ghost
     if (stick.active) {
-      ctx.beginPath(); ctx.arc(stick.ox, stick.oy, 42, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath(); ctx.arc(stick.ox, stick.oy, 44, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(248,244,234,0.55)'; ctx.lineWidth = 3; ctx.stroke();
       ctx.beginPath(); ctx.arc(stick.x, stick.y, 18, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fill();
+      ctx.fillStyle = 'rgba(248,244,234,0.8)'; ctx.fill();
     }
   }
 
-  // name labels + bubbles (already placed in draw)
+  // Labels — parchment pills with navy ink (de-overlapped in draw)
   ctx.font = `700 12px ${FONT_BODY}`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const lb of shownLabels) {
     if (lb.alpha <= 0) continue;
     ctx.globalAlpha = lb.alpha;
     ctx.fillStyle = COL.paper;
+    ctx.strokeStyle = 'rgba(15,36,56,0.16)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(lb.left - 6, lb.top - 1, lb.right - lb.left + 12, lb.bottom - lb.top + 2, 8);
-    ctx.fill();
-    ctx.fillStyle = lb.self ? PAL.accent : COL.ink;
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = lb.self ? HUD.seafoam : HUD.navy;
     ctx.fillText(lb.text, lb.cx, lb.cy);
   }
   ctx.globalAlpha = 1;
   if (shownBubbles.length) {
-    paintBubbles(ctx, shownBubbles, { font: `600 13px ${FONT_BODY}`, paper: COL.paper, ink: COL.ink });
+    paintBubbles(ctx, shownBubbles, { font: `600 13px ${FONT_BODY}`, paper: COL.paper, ink: HUD.navy });
   }
+
+  if (passportOpen) drawPassportDrawer(cw, ch, phone);
 }
 
 /* ------------------------------------------------------------------ draw loop */
@@ -882,15 +1127,31 @@ function draw(tNow: number, dt: number): void {
   const upright = phone && ch > cw * 1.15;
   PITCH = upright ? Math.max(0.42, PITCH0 - 0.12) : PITCH0;
 
-  animateWater(waterGeo, waterRest, tNow, foamStrip);
+  animateWater(waterGeo, waterRest, tNow, foamStrip, waterMat);
+  swayTrees(treeField.canopy, treeField.trunks, treeField.bases, tNow);
 
-  // town beacon pulse near player / live events
+  // town beacon pulse + rotating lighthouse beams
   for (let i = 0; i < townBeacons.length; i++) {
     const b = townBeacons[i];
     if (!b) continue;
     const hot = me.nearTown === i;
     const pulse = 1 + 0.12 * Math.sin(tNow / 180 + i);
     b.scale.setScalar(hot ? pulse * 1.15 : pulse);
+  }
+  for (const beam of lighthouseBeams) {
+    beam.rotation.y = tNow * 0.0008;
+  }
+  // Waypoint sky beacon
+  if (waypoint) {
+    const [wx, wz] = XZ(waypoint.x, waypoint.y);
+    const gh = sampleTownHeight(heightTiles, waypoint.x, waypoint.y);
+    waypointBeacon.visible = true;
+    waypointBeacon.position.set(wx, gh + 9, wz);
+    waypointBeacon.rotation.y = tNow * 0.001;
+    const mat = waypointBeacon.material as MeshBasicMaterial;
+    mat.opacity = 0.28 + 0.12 * Math.sin(tNow * 0.004);
+  } else {
+    waypointBeacon.visible = false;
   }
 
   // camera follow
@@ -936,7 +1197,7 @@ function draw(tNow: number, dt: number): void {
     const hero = heroFor(d.id, kind, colour);
     hero.seen = frames;
     const pose = poses.get(d.id);
-    poseHero(hero, { x, y, h: hgt, mode }, dt, pose);
+    poseHero(hero, { x, y, h: hgt, mode }, dt, pose, tNow, own);
     const [bx, bz] = XZ(x, y);
     blobs.setMatrixAt(nb++, mtx.compose(vpos.set(bx, 0.02, bz), quat.identity(), vscl.set(0.55 * (1 - Math.min(0.6, hgt * 0.2)), 1, 0.55)));
     if (own) {
@@ -968,13 +1229,19 @@ function draw(tNow: number, dt: number): void {
     }
   }
   {
+    // Only self + single closest neighbour — never a stacked pile of pills
     const selfTag = explorerTagCandidates.find((c) => c.own);
     const others = explorerTagCandidates.filter((c) => !c.own).sort((a, b) => a.dist - b.dist);
-    const keep = selfTag ? [selfTag, ...others.slice(0, 1)] : others.slice(0, 1);
-    for (const c of keep) {
-      tags.push(c.tag);
+    const keep = selfTag ? [selfTag, ...others.slice(0, phone ? 0 : 1)] : others.slice(0, 1);
+    const nudged = deoverlapLabels(keep.map((c) => ({
+      ...c.tag, x: c.tag.x, y: c.tag.y, w: c.tag.w, h: c.tag.h,
+    })));
+    for (let i = 0; i < keep.length; i++) {
+      const c = keep[i]!;
+      const n = nudged[i]!;
+      tags.push({ ...c.tag, x: n.x, y: n.y });
       if (c.seat !== null && !c.bot) {
-        heads.set(String(c.tag.key), { x: c.head.x, y: c.head.y - 3, seat: c.seat, mine: c.own });
+        heads.set(String(c.tag.key), { x: n.x, y: n.y - 3, seat: c.seat, mine: c.own });
       }
     }
   }
@@ -996,11 +1263,15 @@ function draw(tNow: number, dt: number): void {
     }
     const ground = sampleTownHeight(heightTiles, e.pos.x, e.pos.y);
     const [x, z] = XZ(e.pos.x, e.pos.y);
-    g.position.set(x, Math.max(e.pos.z, ground), z);
-    g.rotation.y = tNow * 0.00035 + town * 0.4;
+    g.position.set(x, Math.max(e.pos.z, ground) + 0.02, z);
+    const dist = Math.hypot(e.pos.x - (focus?.x ?? me.x), e.pos.y - (focus?.y ?? me.y));
+    // Face the player gently when nearby; otherwise idle sway
+    const toMe = Math.atan2((focus?.x ?? me.x) - e.pos.x, (focus?.y ?? me.y) - e.pos.y);
+    g.rotation.y = toMe;
+    const figure = g.children[0] as Group | undefined;
+    if (figure) animateExplorer(figure, tNow, 0, dist < 4 && tNow < waveUntil);
     const text = hostLabel(town, lang);
     const head = onScreen(e.pos.x, e.pos.y, ground + 2.1, cw, ch);
-    const dist = Math.hypot(e.pos.x - (focus?.x ?? me.x), e.pos.y - (focus?.y ?? me.y));
     if (head.ok && dist < 28) {
       landmarkCandidates.push({
         dist,
@@ -1032,11 +1303,16 @@ function draw(tNow: number, dt: number): void {
       });
     }
   }
-  // At most 1 town + 1 host label (plus explorer self/neighbour above) → ~3 pills total.
-  const townsOnly = landmarkCandidates.filter((c) => String(c.tag.key).startsWith('town:'));
-  const hostsOnly = landmarkCandidates.filter((c) => !String(c.tag.key).startsWith('town:'));
-  for (const item of cullLandmarkTags(townsOnly, 1)) tags.push(item.tag);
-  for (const item of cullLandmarkTags(hostsOnly, 1)) tags.push(item.tag);
+  // Single closest landmark only (town OR host — never both stacked)
+  {
+    const closest = cullLandmarkTags(landmarkCandidates, 1);
+    // Skip landmark if it would sit on the explorer self-tag
+    for (const item of closest) {
+      const self = tags.find((t) => t.self);
+      if (self && Math.hypot(self.x - item.tag.x, self.y - item.tag.y) < 36) continue;
+      tags.push(item.tag);
+    }
+  }
 
   // whales (sculpted orcas / humpbacks)
   let whaleI = 0;
@@ -1052,6 +1328,15 @@ function draw(tNow: number, dt: number): void {
     g.rotation.x = -0.15 + breach * 0.45;
     const spout = g.getObjectByName('spout');
     if (spout) spout.visible = breach > 0.55;
+    const splash = g.getObjectByName('splash');
+    if (splash) {
+      splash.visible = breach > 0.4;
+      splash.scale.setScalar(0.8 + breach * 0.9);
+      const sm = (splash as Mesh).material as MeshBasicMaterial;
+      if (sm) sm.opacity = Math.min(0.7, breach * 0.85);
+    }
+    const fluke = g.getObjectByName('fluke');
+    if (fluke) fluke.rotation.x = Math.sin(phase * 2.2) * 0.35;
     blobs.setMatrixAt(nb++, mtx.compose(vpos.set(x, 0.02, z), quat.identity(), vscl.set(1.8, 1, 1.2)));
     whaleI += 1;
   });

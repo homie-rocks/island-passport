@@ -255,7 +255,8 @@ export default defineRules({
         const towns = world.map.spots('towns');
         for (let ti = 0; ti < towns.length; ti++) {
           const t = towns[ti]!;
-          world.spawn('host', { x: t.x + 1.2, y: t.y - 0.8, z: 0 }, {
+          // Stand on the harbour apron (south of the building row) — never inside footprints
+          world.spawn('host', { x: t.x + 0.4, y: t.y + 2.4, z: 0 }, {
             role: ti % 4,
             town: ti,
             line: 0,

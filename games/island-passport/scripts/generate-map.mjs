@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/** Continuous Vancouver Island heightfield (~120×200 m) with shared corner heights. */
+/** Continuous Vancouver Island heightfield (~120×200 m) with shared corner heights.
+ *  AAA pass: TILE=1 for smooth coastlines, town pads flattened, soft coastal shelves. */
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,21 +47,22 @@ function ellMap(x, y, [la, lo, a, b]) {
 function land(x, y) {
   return inPoly(x, y, POLY) || BLOBS.some((b) => ellMap(x, y, b));
 }
-/** Approx distance to coastline (positive inland). */
+
+/** Smooth signed distance to coastline (positive inland). */
 function coastDist(x, y) {
-  let best = land(x, y) ? 8 : -8;
-  const step = 0.75;
-  for (let r = step; r <= 8; r += step) {
-    let hitLand = false, hitWater = false;
-    for (let a = 0; a < 12; a++) {
-      const ang = (a / 12) * Math.PI * 2;
-      const lx = x + Math.cos(ang) * r, ly = y + Math.sin(ang) * r;
-      if (land(lx, ly)) hitLand = true; else hitWater = true;
+  const on = land(x, y);
+  let lo = 0, hi = 10;
+  for (let iter = 0; iter < 10; iter++) {
+    const mid = (lo + hi) * 0.5;
+    let hitOpposite = false;
+    for (let a = 0; a < 16; a++) {
+      const ang = (a / 16) * Math.PI * 2;
+      const lx = x + Math.cos(ang) * mid, ly = y + Math.sin(ang) * mid;
+      if (land(lx, ly) !== on) { hitOpposite = true; break; }
     }
-    if (land(x, y) && hitWater) { best = r; break; }
-    if (!land(x, y) && hitLand) { best = -r; break; }
+    if (hitOpposite) hi = mid; else lo = mid;
   }
-  return best;
+  return on ? (lo + hi) * 0.5 : -(lo + hi) * 0.5;
 }
 
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -77,19 +79,26 @@ function heightAt(x, y) {
   const n = fbm(x * 0.07, y * 0.07);
   const ridge = fbm(x * 0.025 + 20, y * 0.03 - 8);
   if (!on) {
-    // Shallow beach shelf just offshore for wading visuals / boats near shore.
-    if (cd > -2.2) return 0.05 + (2.2 + cd) * 0.04;
+    if (cd > -3.0) {
+      // Soft submerged shelf — avoids stair-step cliff into deep water
+      const t = Math.max(0, Math.min(1, (3.0 + cd) / 3.0));
+      return 0.02 + t * t * 0.12;
+    }
     return 0;
   }
-  // Sandy beach band
-  if (cd < 1.6) return 0.12 + cd * 0.08 + n * 0.08;
-  // Hills + mountain spine (higher toward west/center of island)
+  // Wide sandy beach with gentle rise
+  if (cd < 2.4) {
+    const t = cd / 2.4;
+    return 0.1 + t * 0.32 + n * 0.06 * t;
+  }
   const spine = Math.max(0, ridge - 0.35) * 4.2;
-  const base = 0.35 + n * 2.8 + spine;
-  return Math.min(7.5, base);
+  const base = 0.42 + n * 2.6 + spine;
+  // Soft blend out of beach band
+  const inland = Math.min(1, (cd - 2.4) / 2.2);
+  return Math.min(7.5, 0.42 + inland * (base - 0.42));
 }
 
-const TILE = 2;
+const TILE = 1; // AAA: double resolution vs v1 (was 2)
 const NX = Math.floor(MAP_W / TILE) + 1;
 const NY = Math.floor(MAP_H / TILE) + 1;
 const grid = new Float32Array(NX * NY);
@@ -103,26 +112,25 @@ for (let j = 0; j < NY; j++) {
   }
 }
 
-const heightTiles = [];
-for (let j = 0; j < NY - 1; j++) {
-  for (let i = 0; i < NX - 1; i++) {
-    const a = landMask[j * NX + i], b = landMask[j * NX + i + 1];
-    const c = landMask[(j + 1) * NX + i + 1], d = landMask[(j + 1) * NX + i];
-    if (!(a || b || c || d)) continue;
-    const h00 = grid[j * NX + i];
-    const h10 = grid[j * NX + i + 1];
-    const h11 = grid[(j + 1) * NX + i + 1];
-    const h01 = grid[(j + 1) * NX + i];
-    // Skip pure open-ocean flat zeros
-    if (h00 <= 0.02 && h10 <= 0.02 && h11 <= 0.02 && h01 <= 0.02) continue;
-    heightTiles.push({
-      at: [i * TILE, j * TILE, 0],
-      size: [TILE, TILE],
-      // corner order: SW, SE, NE, NW in rules space (x,y)
-      heights: [h00, h10, h11, h01],
-      base: 0,
-    });
+/** 3×3 box smooth on land verts to kill residual stair-steps along the coast. */
+{
+  const next = new Float32Array(grid);
+  for (let j = 1; j < NY - 1; j++) {
+    for (let i = 1; i < NX - 1; i++) {
+      const idx = j * NX + i;
+      if (!landMask[idx]) continue;
+      let sum = 0, n = 0;
+      for (let dj = -1; dj <= 1; dj++) {
+        for (let di = -1; di <= 1; di++) {
+          const k = (j + dj) * NX + (i + di);
+          sum += grid[k];
+          n += 1;
+        }
+      }
+      next[idx] = sum / n;
+    }
   }
+  grid.set(next);
 }
 
 const TOWNS = [
@@ -142,26 +150,87 @@ const towns = TOWNS.map(([, lat, lon]) => {
   return [Math.round(mx * 10) / 10, Math.round(my * 10) / 10, 0];
 });
 
+/** Flatten graded harbour pads so buildings sit level with zero hillside clipping. */
+const PAD_R = 5.5;
+const PAD_H = 0.55;
+for (const [tx, ty] of towns) {
+  const r2 = PAD_R * PAD_R;
+  for (let j = 0; j < NY; j++) {
+    for (let i = 0; i < NX; i++) {
+      const x = i * TILE, y = j * TILE;
+      const d2 = (x - tx) ** 2 + (y - ty) ** 2;
+      if (d2 > r2) continue;
+      if (!landMask[j * NX + i] && grid[j * NX + i] < 0.05) continue;
+      const t = 1 - Math.sqrt(d2) / PAD_R;
+      const ease = t * t * (3 - 2 * t);
+      const idx = j * NX + i;
+      grid[idx] = grid[idx] * (1 - ease) + PAD_H * ease;
+      landMask[idx] = 1;
+    }
+  }
+}
+
+const heightTiles = [];
+for (let j = 0; j < NY - 1; j++) {
+  for (let i = 0; i < NX - 1; i++) {
+    const a = landMask[j * NX + i], b = landMask[j * NX + i + 1];
+    const c = landMask[(j + 1) * NX + i + 1], d = landMask[(j + 1) * NX + i];
+    if (!(a || b || c || d)) continue;
+    const h00 = grid[j * NX + i];
+    const h10 = grid[j * NX + i + 1];
+    const h11 = grid[(j + 1) * NX + i + 1];
+    const h01 = grid[(j + 1) * NX + i];
+    if (h00 <= 0.02 && h10 <= 0.02 && h11 <= 0.02 && h01 <= 0.02) continue;
+    heightTiles.push({
+      at: [i * TILE, j * TILE, 0],
+      size: [TILE, TILE],
+      heights: [h00, h10, h11, h01],
+      base: 0,
+    });
+  }
+}
+
 const circles = [];
 const rng = (() => { let s = 42; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
-// Place coastal rocks by walking the land grid rather than sparse random rejection.
-for (let j = 2; j < NY - 2 && circles.length < 48; j += 2) {
-  for (let i = 2; i < NX - 2 && circles.length < 48; i += 2) {
-    const x = i * TILE + rng() * 0.6, y = j * TILE + rng() * 0.6;
+for (let j = 2; j < NY - 2 && circles.length < 64; j += 3) {
+  for (let i = 2; i < NX - 2 && circles.length < 64; i += 3) {
+    const x = i * TILE + rng() * 0.4, y = j * TILE + rng() * 0.4;
     if (!land(x, y)) continue;
     const cd = coastDist(x, y);
-    if (cd < 0.6 || cd > 3.8) continue;
-    if (rng() > 0.22) continue;
+    if (cd < 0.8 || cd > 3.5) continue;
+    // Keep rocks clear of town pads
+    let nearTown = false;
+    for (const [tx, ty] of towns) {
+      if (Math.hypot(x - tx, y - ty) < PAD_R + 1) { nearTown = true; break; }
+    }
+    if (nearTown) continue;
+    if (rng() > 0.28) continue;
     circles.push({ at: [Math.round(x * 10) / 10, Math.round(y * 10) / 10, 0], r: 0.35 + rng() * 0.55 });
   }
+}
+
+// Building / lighthouse / car footprints as movement blockers (zero clipping into props)
+const buildingSlots = [
+  [-2.8, -1.2, 1.0], [0.0, -1.4, 1.0], [2.6, -1.0, 1.0], [-1.6, 1.5, 1.0],
+];
+for (const [tx, ty] of towns) {
+  for (const [lx, ly, r] of buildingSlots) {
+    circles.push({
+      at: [Math.round((tx + lx) * 10) / 10, Math.round((ty + ly) * 10) / 10, 0],
+      r,
+    });
+  }
+  // Lighthouse pad for coastal towns (Victoria / Tofino / Ucluelet indices 0,2,9)
+  circles.push({ at: [Math.round((tx + 2.6) * 10) / 10, Math.round((ty - 1.4) * 10) / 10, 0], r: 0.75 });
 }
 
 const start = [];
 for (let s = 0; s < 16; s++) {
   const a = (s / 16) * Math.PI * 2;
+  // Spawn on Victoria apron ring, outside building collision circles
   start.push([
-    Math.round((towns[0][0] + Math.cos(a) * 4) * 10) / 10,
-    Math.round((towns[0][1] + Math.sin(a) * 4) * 10) / 10,
+    Math.round((towns[0][0] + Math.cos(a) * 4.2) * 10) / 10,
+    Math.round((towns[0][1] + Math.sin(a) * 4.2) * 10) / 10,
     0,
   ]);
 }
@@ -180,4 +249,4 @@ const map = {
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(map));
-console.log(`Wrote ${out}: ${heightTiles.length} continuous tiles, ${towns.length} towns, ${circles.length} rocks`);
+console.log(`Wrote ${out}: ${heightTiles.length} continuous tiles (TILE=${TILE}), ${towns.length} towns, ${circles.length} rocks`);
