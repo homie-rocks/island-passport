@@ -1,0 +1,19 @@
+{
+  "name": "Enjoy the Island Passport",
+  "slug": "enjoy-the-island-passport",
+  "homie": {
+    "studio": "0.58.33",
+    "directory": "https://homie.rocks"
+  },
+  "cloudflare": {
+    "worker": "enjoy-the-island-passport",
+    "d1": "enjoy-the-island-passport-db",
+    "r2": null,
+    "accountId": null,
+    "domain": null,
+    "created": []
+  },
+  "stats": {
+    "share": false
+  }
+}

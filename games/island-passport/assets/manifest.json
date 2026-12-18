@@ -1,0 +1,4072 @@
+{
+  "v": 1,
+  "assets": [
+    {
+      "id": "animal-deer",
+      "kind": "creature",
+      "tier": "npc",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-cube-pets",
+        "packLabel": "Kenney Cube Pets",
+        "packUrl": "https://kenney.nl/assets/cube-pets",
+        "item": "kenney-cube-pets/animal-deer",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/cube-pets",
+        "sha256": "c4d60b94b4c74722d7a7ddcdf5f810c848d82bf2f6b9d62ad863212115a679f7",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/animal-deer.glb",
+          "bytes": 20656,
+          "sha256": "998888093894f56d0463ee545569a4be50438fc1ebaccd544444c797c0019daf"
+        }
+      ],
+      "rig": {
+        "family": "quadruped",
+        "skeleton": "quadruped-da38b7",
+        "fingerprint": "da38b7d95a",
+        "skinned": false,
+        "bones": 6,
+        "deform": 6,
+        "influences": 4,
+        "anims": "public/anims/quadruped-da38b7.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "hit"
+        ],
+        "keep": [],
+        "dropped": []
+      },
+      "measured": {
+        "tris": 760,
+        "materials": 1,
+        "drawCalls": 5,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 0,
+        "clips": 3,
+        "heightM": 0.6,
+        "box": {
+          "min": [
+            -0.232,
+            0,
+            -0.235
+          ],
+          "max": [
+            0.232,
+            0.6,
+            0.235
+          ],
+          "size": [
+            0.463,
+            0.6,
+            0.47
+          ]
+        },
+        "glbKB": 20,
+        "animsKB": 4
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-cube-pets); the pack's own licence text: licenses/kenney-cube-pets.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-cube-pets/animal-deer",
+            "sha256": "c4d60b94b4c74722d7a7ddcdf5f810c848d82bf2f6b9d62ad863212115a679f7"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "quadruped",
+            "skeleton": "quadruped-da38b7",
+            "renamed": 4,
+            "removedHelpers": 0,
+            "merged": 0,
+            "dropped": []
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/quadruped-da38b7.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "hit"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.3011 (to 0.6 m)",
+              "center bottom",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:07.420Z"
+    },
+    {
+      "id": "animal-fish",
+      "kind": "creature",
+      "tier": "npc",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-cube-pets",
+        "packLabel": "Kenney Cube Pets",
+        "packUrl": "https://kenney.nl/assets/cube-pets",
+        "item": "kenney-cube-pets/animal-fish",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/cube-pets",
+        "sha256": "7cc99a4413bf793418b069bdc60bb5b466952fb4c5da767802f52e7e93efbdb3",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/animal-fish.glb",
+          "bytes": 14016,
+          "sha256": "efa94d327aefa6f83fb117e3fd6dcf6d5f94162482702b861ef2f2b0e81b821d"
+        }
+      ],
+      "rig": {
+        "family": "parts",
+        "skeleton": "parts-4c36c1",
+        "fingerprint": "4c36c153af",
+        "skinned": false,
+        "bones": 4,
+        "deform": 4,
+        "influences": 4,
+        "anims": "public/anims/parts-4c36c1.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "hit"
+        ],
+        "keep": [],
+        "dropped": []
+      },
+      "measured": {
+        "tris": 422,
+        "materials": 1,
+        "drawCalls": 3,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 0,
+        "clips": 3,
+        "heightM": 0.6,
+        "box": {
+          "min": [
+            -0.347,
+            0,
+            -0.232
+          ],
+          "max": [
+            0.347,
+            0.6,
+            0.232
+          ],
+          "size": [
+            0.694,
+            0.6,
+            0.464
+          ]
+        },
+        "glbKB": 14,
+        "animsKB": 5
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-cube-pets); the pack's own licence text: licenses/kenney-cube-pets.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-cube-pets/animal-fish",
+            "sha256": "7cc99a4413bf793418b069bdc60bb5b466952fb4c5da767802f52e7e93efbdb3"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "parts",
+            "skeleton": "parts-4c36c1",
+            "renamed": 0,
+            "removedHelpers": 0,
+            "merged": 0,
+            "dropped": []
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/parts-4c36c1.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "hit"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.3686 (to 0.6 m)",
+              "center bottom",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:27.677Z"
+    },
+    {
+      "id": "animal-fox",
+      "kind": "creature",
+      "tier": "npc",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-cube-pets",
+        "packLabel": "Kenney Cube Pets",
+        "packUrl": "https://kenney.nl/assets/cube-pets",
+        "item": "kenney-cube-pets/animal-fox",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/cube-pets",
+        "sha256": "0f437b40f2a68e364c62d91e4fbb2eeb07b2e956ce35b8baf289d365aebb6154",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/animal-fox.glb",
+          "bytes": 21144,
+          "sha256": "41e77b93d4809b4f1f61343e597a370b7841ab193e9c90edfe8dc7a483dd7b85"
+        }
+      ],
+      "rig": {
+        "family": "quadruped",
+        "skeleton": "quadruped-526349",
+        "fingerprint": "5263499e7a",
+        "skinned": false,
+        "bones": 7,
+        "deform": 7,
+        "influences": 4,
+        "anims": "public/anims/quadruped-526349.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "hit"
+        ],
+        "keep": [],
+        "dropped": []
+      },
+      "measured": {
+        "tris": 568,
+        "materials": 1,
+        "drawCalls": 6,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 0,
+        "clips": 3,
+        "heightM": 0.6,
+        "box": {
+          "min": [
+            -0.222,
+            0,
+            -0.411
+          ],
+          "max": [
+            0.222,
+            0.6,
+            0.411
+          ],
+          "size": [
+            0.445,
+            0.6,
+            0.822
+          ]
+        },
+        "glbKB": 21,
+        "animsKB": 5
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-cube-pets); the pack's own licence text: licenses/kenney-cube-pets.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-cube-pets/animal-fox",
+            "sha256": "0f437b40f2a68e364c62d91e4fbb2eeb07b2e956ce35b8baf289d365aebb6154"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "quadruped",
+            "skeleton": "quadruped-526349",
+            "renamed": 4,
+            "removedHelpers": 0,
+            "merged": 0,
+            "dropped": []
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/quadruped-526349.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "hit"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.3559 (to 0.6 m)",
+              "center bottom",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:28.770Z"
+    },
+    {
+      "id": "anims-humanoid-4c2246",
+      "kind": "clip",
+      "tier": "clip",
+      "route": "library",
+      "card": null,
+      "from": {
+        "library": "homie-starter",
+        "items": [
+          "kaykit-skeletons/skeleton-mage"
+        ],
+        "packs": {
+          "kaykit-skeletons": {
+            "label": "KayKit Skeletons",
+            "author": "KayKit",
+            "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0"
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "clip",
+          "path": "public/anims/humanoid-4c2246.glb",
+          "bytes": 91956,
+          "sha256": "86fe0e76c13fdea65387425da3e3c789e4541bffaa766872c8d5b3294dd80ebb"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-4c2246",
+        "fingerprint": "4c2246bd10"
+      },
+      "clips": [
+        {
+          "verb": "idle",
+          "source": "Idle",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 1.067,
+          "tracks": 19
+        },
+        {
+          "verb": "walk",
+          "source": "Walking_A",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 1.067,
+          "tracks": 17
+        },
+        {
+          "verb": "run",
+          "source": "Running_A",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 0.8,
+          "tracks": 21
+        },
+        {
+          "verb": "jump",
+          "source": "Jump_Start",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 0.6,
+          "tracks": 17
+        },
+        {
+          "verb": "fall",
+          "source": "Jump_Idle",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 1.067,
+          "tracks": 18
+        },
+        {
+          "verb": "land",
+          "source": "Jump_Land",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 0.667,
+          "tracks": 19
+        },
+        {
+          "verb": "attack",
+          "source": "1H_Melee_Attack_Chop",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 1.067,
+          "tracks": 20
+        },
+        {
+          "verb": "hit",
+          "source": "Hit_A",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 0.667,
+          "tracks": 18
+        },
+        {
+          "verb": "die",
+          "source": "Death_A",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 0.8,
+          "tracks": 21
+        },
+        {
+          "verb": "emote",
+          "source": "Cheer",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 1.667,
+          "tracks": 19
+        },
+        {
+          "verb": "win",
+          "source": "Cheer",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 1.667,
+          "tracks": 19
+        },
+        {
+          "verb": "cast",
+          "source": "Spellcast_Shoot",
+          "from": "kaykit-skeletons/skeleton-mage",
+          "retargeted": false,
+          "duration": 0.933,
+          "tracks": 19
+        }
+      ],
+      "measured": {
+        "clips": 12,
+        "keys": 5759,
+        "kb": 90,
+        "fps": 30,
+        "verbs": [
+          "idle",
+          "walk",
+          "run",
+          "jump",
+          "fall",
+          "land",
+          "attack",
+          "hit",
+          "die",
+          "emote",
+          "win",
+          "cast"
+        ]
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": null,
+        "attribution": null,
+        "notes": "Clips from kaykit-skeletons/skeleton-mage (CC0), as they came."
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "clips",
+            "tool": "lib/clips.mjs (retarget and bake)",
+            "verbs": [
+              "idle<Idle",
+              "walk<Walking_A",
+              "run<Running_A",
+              "jump<Jump_Start",
+              "fall<Jump_Idle",
+              "land<Jump_Land",
+              "attack<1H_Melee_Attack_Chop",
+              "hit<Hit_A",
+              "die<Death_A",
+              "emote<Cheer",
+              "win<Cheer",
+              "cast<Spellcast_Shoot"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:21.533Z"
+    },
+    {
+      "id": "anims-humanoid-7a503a",
+      "kind": "clip",
+      "tier": "clip",
+      "route": "library",
+      "card": null,
+      "from": {
+        "library": "homie-starter",
+        "items": [
+          "kaykit-adventurers/barbarian"
+        ],
+        "packs": {
+          "kaykit-adventurers": {
+            "label": "KayKit Adventurers",
+            "author": "KayKit",
+            "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0"
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "clip",
+          "path": "public/anims/humanoid-7a503a.glb",
+          "bytes": 85460,
+          "sha256": "ddaa003d06c87e8e513a63d50e0d53017512c4beb9ec4a1fa7146a7e05962dcd"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-7a503a",
+        "fingerprint": "7a503abd5f"
+      },
+      "clips": [
+        {
+          "verb": "idle",
+          "source": "Idle",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 1.067,
+          "tracks": 17
+        },
+        {
+          "verb": "walk",
+          "source": "Walking_A",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 1.067,
+          "tracks": 17
+        },
+        {
+          "verb": "run",
+          "source": "Running_A",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 0.8,
+          "tracks": 21
+        },
+        {
+          "verb": "jump",
+          "source": "Jump_Start",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 0.6,
+          "tracks": 15
+        },
+        {
+          "verb": "fall",
+          "source": "Jump_Idle",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 1.067,
+          "tracks": 16
+        },
+        {
+          "verb": "land",
+          "source": "Jump_Land",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 0.667,
+          "tracks": 17
+        },
+        {
+          "verb": "attack",
+          "source": "1H_Melee_Attack_Chop",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 1.067,
+          "tracks": 18
+        },
+        {
+          "verb": "hit",
+          "source": "Hit_A",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 0.667,
+          "tracks": 16
+        },
+        {
+          "verb": "die",
+          "source": "Death_A",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 0.8,
+          "tracks": 19
+        },
+        {
+          "verb": "emote",
+          "source": "Cheer",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 1.667,
+          "tracks": 17
+        },
+        {
+          "verb": "win",
+          "source": "Cheer",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 1.667,
+          "tracks": 17
+        },
+        {
+          "verb": "cast",
+          "source": "Spellcast_Shoot",
+          "from": "kaykit-adventurers/barbarian",
+          "retargeted": false,
+          "duration": 0.933,
+          "tracks": 17
+        }
+      ],
+      "measured": {
+        "clips": 12,
+        "keys": 5575,
+        "kb": 83,
+        "fps": 30,
+        "verbs": [
+          "idle",
+          "walk",
+          "run",
+          "jump",
+          "fall",
+          "land",
+          "attack",
+          "hit",
+          "die",
+          "emote",
+          "win",
+          "cast"
+        ]
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": null,
+        "attribution": null,
+        "notes": "Clips from kaykit-adventurers/barbarian (CC0), as they came."
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "clips",
+            "tool": "lib/clips.mjs (retarget and bake)",
+            "verbs": [
+              "idle<Idle",
+              "walk<Walking_A",
+              "run<Running_A",
+              "jump<Jump_Start",
+              "fall<Jump_Idle",
+              "land<Jump_Land",
+              "attack<1H_Melee_Attack_Chop",
+              "hit<Hit_A",
+              "die<Death_A",
+              "emote<Cheer",
+              "win<Cheer",
+              "cast<Spellcast_Shoot"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:15.626Z"
+    },
+    {
+      "id": "anims-parts-4c36c1",
+      "kind": "clip",
+      "tier": "clip",
+      "route": "library",
+      "card": null,
+      "from": {
+        "library": "homie-starter",
+        "items": [
+          "kenney-cube-pets/animal-fish"
+        ],
+        "packs": {
+          "kenney-cube-pets": {
+            "label": "Kenney Cube Pets",
+            "author": "Kenney",
+            "url": "https://kenney.nl/assets/cube-pets"
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "clip",
+          "path": "public/anims/parts-4c36c1.glb",
+          "bytes": 5180,
+          "sha256": "8f8f305e87954c8819739b5900cb4954b855edeadb317c45865e201b2bc7d14a"
+        }
+      ],
+      "rig": {
+        "family": "parts",
+        "skeleton": "parts-4c36c1",
+        "fingerprint": "4c36c153af"
+      },
+      "clips": [
+        {
+          "verb": "idle",
+          "source": "idle",
+          "from": "kenney-cube-pets/animal-fish",
+          "retargeted": false,
+          "duration": 1,
+          "tracks": 3
+        },
+        {
+          "verb": "run",
+          "source": "run",
+          "from": "kenney-cube-pets/animal-fish",
+          "retargeted": false,
+          "duration": 0.25,
+          "tracks": 4
+        },
+        {
+          "verb": "hit",
+          "source": "gesture-negative",
+          "from": "kenney-cube-pets/animal-fish",
+          "retargeted": false,
+          "duration": 0.25,
+          "tracks": 3
+        }
+      ],
+      "measured": {
+        "clips": 3,
+        "keys": 142,
+        "kb": 5,
+        "fps": 30,
+        "verbs": [
+          "idle",
+          "run",
+          "hit"
+        ]
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": null,
+        "attribution": null,
+        "notes": "Clips from kenney-cube-pets/animal-fish (CC0), as they came."
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "clips",
+            "tool": "lib/clips.mjs (retarget and bake)",
+            "verbs": [
+              "idle<idle",
+              "run<run",
+              "hit<gesture-negative"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:27.602Z"
+    },
+    {
+      "id": "anims-quadruped-526349",
+      "kind": "clip",
+      "tier": "clip",
+      "route": "library",
+      "card": null,
+      "from": {
+        "library": "homie-starter",
+        "items": [
+          "kenney-cube-pets/animal-fox"
+        ],
+        "packs": {
+          "kenney-cube-pets": {
+            "label": "Kenney Cube Pets",
+            "author": "Kenney",
+            "url": "https://kenney.nl/assets/cube-pets"
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "clip",
+          "path": "public/anims/quadruped-526349.glb",
+          "bytes": 5308,
+          "sha256": "abec632c66c0c93c37e3dac4050c9cf5e4e1d0bb50a5430092c11ce3cf0b8a6f"
+        }
+      ],
+      "rig": {
+        "family": "quadruped",
+        "skeleton": "quadruped-526349",
+        "fingerprint": "5263499e7a"
+      },
+      "clips": [
+        {
+          "verb": "idle",
+          "source": "idle",
+          "from": "kenney-cube-pets/animal-fox",
+          "retargeted": false,
+          "duration": 1,
+          "tracks": 2
+        },
+        {
+          "verb": "run",
+          "source": "run",
+          "from": "kenney-cube-pets/animal-fox",
+          "retargeted": false,
+          "duration": 0.25,
+          "tracks": 7
+        },
+        {
+          "verb": "hit",
+          "source": "gesture-negative",
+          "from": "kenney-cube-pets/animal-fox",
+          "retargeted": false,
+          "duration": 0.25,
+          "tracks": 2
+        }
+      ],
+      "measured": {
+        "clips": 3,
+        "keys": 128,
+        "kb": 5,
+        "fps": 30,
+        "verbs": [
+          "idle",
+          "run",
+          "hit"
+        ]
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": null,
+        "attribution": null,
+        "notes": "Clips from kenney-cube-pets/animal-fox (CC0), as they came."
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "clips",
+            "tool": "lib/clips.mjs (retarget and bake)",
+            "verbs": [
+              "idle<idle",
+              "run<run",
+              "hit<gesture-negative"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:28.691Z"
+    },
+    {
+      "id": "anims-quadruped-da38b7",
+      "kind": "clip",
+      "tier": "clip",
+      "route": "library",
+      "card": null,
+      "from": {
+        "library": "homie-starter",
+        "items": [
+          "kenney-cube-pets/animal-deer"
+        ],
+        "packs": {
+          "kenney-cube-pets": {
+            "label": "Kenney Cube Pets",
+            "author": "Kenney",
+            "url": "https://kenney.nl/assets/cube-pets"
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "clip",
+          "path": "public/anims/quadruped-da38b7.glb",
+          "bytes": 4280,
+          "sha256": "e4c90c6040c3974ed6776b9780a9f0f95e3d5f8322f73080f69975443e2e3f1c"
+        }
+      ],
+      "rig": {
+        "family": "quadruped",
+        "skeleton": "quadruped-da38b7",
+        "fingerprint": "da38b7d95a"
+      },
+      "clips": [
+        {
+          "verb": "idle",
+          "source": "idle",
+          "from": "kenney-cube-pets/animal-deer",
+          "retargeted": false,
+          "duration": 1,
+          "tracks": 1
+        },
+        {
+          "verb": "run",
+          "source": "run",
+          "from": "kenney-cube-pets/animal-deer",
+          "retargeted": false,
+          "duration": 0.25,
+          "tracks": 6
+        },
+        {
+          "verb": "hit",
+          "source": "gesture-negative",
+          "from": "kenney-cube-pets/animal-deer",
+          "retargeted": false,
+          "duration": 0.25,
+          "tracks": 1
+        }
+      ],
+      "measured": {
+        "clips": 3,
+        "keys": 82,
+        "kb": 4,
+        "fps": 30,
+        "verbs": [
+          "idle",
+          "run",
+          "hit"
+        ]
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": null,
+        "attribution": null,
+        "notes": "Clips from kenney-cube-pets/animal-deer (CC0), as they came."
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "clips",
+            "tool": "lib/clips.mjs (retarget and bake)",
+            "verbs": [
+              "idle<idle",
+              "run<run",
+              "hit<gesture-negative"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:07.341Z"
+    },
+    {
+      "id": "barbarian",
+      "kind": "character",
+      "tier": "hero",
+      "card": "Players/Barbarian",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-adventurers",
+        "packLabel": "KayKit Adventurers",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "item": "kaykit-adventurers/barbarian",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "sha256": "931c558d96d09ea526d497341b70d2472014f3a6bd97c306a0ab423f8767c0df",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/barbarian.glb",
+          "bytes": 122116,
+          "sha256": "d2843913fd66df4a66dfcdaf7bdcda6647e3af11580fa4288a73c3dc5d6d2f51"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-7a503a",
+        "fingerprint": "7a503abd5f",
+        "skinned": true,
+        "bones": 23,
+        "deform": 22,
+        "influences": 4,
+        "anims": "public/anims/humanoid-7a503a.glb",
+        "verbs": [
+          "idle",
+          "walk",
+          "run",
+          "jump",
+          "fall",
+          "land",
+          "attack",
+          "hit",
+          "die",
+          "emote",
+          "win",
+          "cast"
+        ],
+        "keep": [
+          "Barbarian_Round_Shield",
+          "1H_Axe",
+          "Barbarian_Hat",
+          "Barbarian_Cape"
+        ],
+        "dropped": [
+          "1H_Axe_Offhand",
+          "2H_Axe",
+          "Mug"
+        ],
+        "gait": {
+          "walk": {
+            "mps": 0.45,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.36,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 5335,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.845,
+            0,
+            -0.463
+          ],
+          "max": [
+            0.845,
+            1.45,
+            0.463
+          ],
+          "size": [
+            1.691,
+            1.45,
+            0.925
+          ]
+        },
+        "glbKB": 119,
+        "animsKB": 83
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-adventurers); the pack's own licence text: licenses/kaykit-adventurers.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-adventurers/barbarian",
+            "sha256": "931c558d96d09ea526d497341b70d2472014f3a6bd97c306a0ab423f8767c0df"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-7a503a",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 10,
+            "dropped": [
+              "1H_Axe_Offhand",
+              "2H_Axe",
+              "Mug"
+            ]
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-7a503a.glb",
+            "verbs": [
+              "idle",
+              "walk",
+              "run",
+              "jump",
+              "fall",
+              "land",
+              "attack",
+              "hit",
+              "die",
+              "emote",
+              "win",
+              "cast"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.6047 (to 1.45 m)",
+              "center bottom",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:15.878Z"
+    },
+    {
+      "id": "barrel",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Barrel",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-medieval-hexagon",
+        "packLabel": "KayKit Medieval Hexagon",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "item": "kaykit-medieval-hexagon/barrel",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "source": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/props/barrel.gltf",
+        "sha256": "b1730c64a241c31b7ea244d5549f266099c35d86d8921cfa355f69e33b87a2d5",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/barrel.glb",
+          "bytes": 11428,
+          "sha256": "b1730c64a241c31b7ea244d5549f266099c35d86d8921cfa355f69e33b87a2d5"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-medieval-hexagon); the pack's own licence text: licenses/kaykit-medieval-hexagon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 240,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 0.212,
+        "box": {
+          "size": [
+            0.201,
+            0.212,
+            0.201
+          ]
+        },
+        "glbKB": 11
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-medieval-hexagon/barrel",
+            "sha256": "b1730c64a241c31b7ea244d5549f266099c35d86d8921cfa355f69e33b87a2d5"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 0.8
+      }
+    },
+    {
+      "id": "boat-row-large",
+      "kind": "prop",
+      "tier": "prop",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-pirate-kit",
+        "packLabel": "Kenney Pirate Kit",
+        "packUrl": "https://kenney.nl/assets/pirate-kit",
+        "item": "kenney-pirate-kit/boat-row-large",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/pirate-kit",
+        "sha256": "c675d2052a13eeceb61967fe552a2c8177bdea0959ad79589c39c16c8a6c67c3",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/boat-row-large.glb",
+          "bytes": 7084,
+          "sha256": "c675d2052a13eeceb61967fe552a2c8177bdea0959ad79589c39c16c8a6c67c3"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-pirate-kit); the pack's own licence text: licenses/kenney-pirate-kit.txt"
+      },
+      "measured": {
+        "tris": 174,
+        "materials": 1,
+        "drawCalls": 1,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 0.848,
+        "box": {
+          "size": [
+            2.748,
+            0.848,
+            2.852
+          ]
+        },
+        "glbKB": 7,
+        "flat": true
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-pirate-kit/boat-row-large",
+            "sha256": "c675d2052a13eeceb61967fe552a2c8177bdea0959ad79589c39c16c8a6c67c3"
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:06.341Z"
+    },
+    {
+      "id": "boat-row-small",
+      "kind": "prop",
+      "tier": "prop",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-pirate-kit",
+        "packLabel": "Kenney Pirate Kit",
+        "packUrl": "https://kenney.nl/assets/pirate-kit",
+        "item": "kenney-pirate-kit/boat-row-small",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/pirate-kit",
+        "sha256": "8728c18e92c297739879a9156797cae1177d335917a737ea339d8b41dd92c3ba",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/boat-row-small.glb",
+          "bytes": 6924,
+          "sha256": "8728c18e92c297739879a9156797cae1177d335917a737ea339d8b41dd92c3ba"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-pirate-kit); the pack's own licence text: licenses/kenney-pirate-kit.txt"
+      },
+      "measured": {
+        "tris": 168,
+        "materials": 1,
+        "drawCalls": 1,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 0.848,
+        "box": {
+          "size": [
+            2.749,
+            0.848,
+            2.372
+          ]
+        },
+        "glbKB": 7,
+        "flat": true
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-pirate-kit/boat-row-small",
+            "sha256": "8728c18e92c297739879a9156797cae1177d335917a737ea339d8b41dd92c3ba"
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:30.602Z"
+    },
+    {
+      "id": "car-hatchback",
+      "kind": "prop",
+      "tier": "prop",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-city-builder",
+        "packLabel": "KayKit City Builder Bits",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+        "item": "kaykit-city-builder/car-hatchback",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+        "sha256": "fad7b2ad5647fe342c0eb3222f7a8c9cb17bfeb449fabac4c6a63706f4ad1a51",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/car-hatchback.glb",
+          "bytes": 27064,
+          "sha256": "f90dd132f7f9c6c06900eac51925f5c3fc99593dbd9e6a39242a2f972d5fa543",
+          "ops": [
+            "flatten, join",
+            "weld",
+            "scale 4.065 (to 1.5 m)",
+            "center bottom",
+            "resize 512",
+            "webp",
+            "meshopt",
+            "prune"
+          ]
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-city-builder); the pack's own licence text: licenses/kaykit-city-builder.txt"
+      },
+      "measured": {
+        "tris": 1194,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 0,
+        "clips": 0,
+        "heightM": 1.499,
+        "box": {
+          "min": [
+            -0.852,
+            0,
+            -1.638
+          ],
+          "max": [
+            0.852,
+            1.499,
+            1.638
+          ],
+          "size": [
+            1.703,
+            1.499,
+            3.277
+          ]
+        },
+        "glbKB": 26,
+        "flat": false
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-city-builder/car-hatchback",
+            "sha256": "fad7b2ad5647fe342c0eb3222f7a8c9cb17bfeb449fabac4c6a63706f4ad1a51"
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions",
+            "ops": [
+              "flatten, join",
+              "weld",
+              "scale 4.065 (to 1.5 m)",
+              "center bottom",
+              "resize 512",
+              "webp",
+              "meshopt",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:04.230Z"
+    },
+    {
+      "id": "car-sedan",
+      "kind": "prop",
+      "tier": "prop",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-city-builder",
+        "packLabel": "KayKit City Builder Bits",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+        "item": "kaykit-city-builder/car-sedan",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+        "sha256": "c3a50dec02bd481c56b44a06d4342af840777f830a852539e7fbbf15198142b8",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/car-sedan.glb",
+          "bytes": 27508,
+          "sha256": "41ff5c5886d2944a5fc0eaf30e52ecbe6ec362d6ee3e5cfa1ffb8f6b18159822",
+          "ops": [
+            "flatten, join",
+            "weld",
+            "scale 4.065 (to 1.5 m)",
+            "center bottom",
+            "resize 512",
+            "webp",
+            "meshopt",
+            "prune"
+          ]
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-city-builder); the pack's own licence text: licenses/kaykit-city-builder.txt"
+      },
+      "measured": {
+        "tris": 1222,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 0,
+        "clips": 0,
+        "heightM": 1.499,
+        "box": {
+          "min": [
+            -0.851,
+            0,
+            -1.907
+          ],
+          "max": [
+            0.851,
+            1.499,
+            1.907
+          ],
+          "size": [
+            1.703,
+            1.499,
+            3.813
+          ]
+        },
+        "glbKB": 27,
+        "flat": false
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-city-builder/car-sedan",
+            "sha256": "c3a50dec02bd481c56b44a06d4342af840777f830a852539e7fbbf15198142b8"
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions",
+            "ops": [
+              "flatten, join",
+              "weld",
+              "scale 4.065 (to 1.5 m)",
+              "center bottom",
+              "resize 512",
+              "webp",
+              "meshopt",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:05.444Z"
+    },
+    {
+      "id": "chest",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Treasure Chest",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-dungeon",
+        "packLabel": "KayKit Dungeon Remastered",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+        "item": "kaykit-dungeon/chest-gold",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+        "source": "addons/kaykit_dungeon_remastered/Assets/gltf/chest_gold.glb",
+        "sha256": "d6d138a6e61d37b8fadca428dea834eff5afd2f4bf8df8d663a6bf730e78dc1b",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/chest.glb",
+          "bytes": 37388,
+          "sha256": "d6d138a6e61d37b8fadca428dea834eff5afd2f4bf8df8d663a6bf730e78dc1b"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-dungeon); the pack's own licence text: licenses/kaykit-dungeon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 1461,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 1.3,
+        "box": {
+          "size": [
+            1.7,
+            1.3,
+            1.426
+          ]
+        },
+        "glbKB": 37
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-dungeon/chest-gold",
+            "sha256": "d6d138a6e61d37b8fadca428dea834eff5afd2f4bf8df8d663a6bf730e78dc1b"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 0.95
+      }
+    },
+    {
+      "id": "coin",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Items/Coin",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-dungeon",
+        "packLabel": "KayKit Dungeon Remastered",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+        "item": "kaykit-dungeon/coin",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+        "source": "addons/kaykit_dungeon_remastered/Assets/gltf/coin.gltf.glb",
+        "sha256": "1373c25a408b055369a89c1697c468a41a7d934eae62ec4655d71aaedbb99866",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/coin.glb",
+          "bytes": 8168,
+          "sha256": "1373c25a408b055369a89c1697c468a41a7d934eae62ec4655d71aaedbb99866"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-dungeon); the pack's own licence text: licenses/kaykit-dungeon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 80,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 0.125,
+        "box": {
+          "size": [
+            0.36,
+            0.125,
+            0.36
+          ]
+        },
+        "glbKB": 8
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-dungeon/coin",
+            "sha256": "1373c25a408b055369a89c1697c468a41a7d934eae62ec4655d71aaedbb99866"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 0.56
+      }
+    },
+    {
+      "id": "craft-speeder-a",
+      "kind": "prop",
+      "tier": "prop",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-space-kit",
+        "packLabel": "Kenney Space Kit",
+        "packUrl": "https://kenney.nl/assets/space-kit",
+        "item": "kenney-space-kit/craft-speeder-a",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/space-kit",
+        "sha256": "18f979e3a4e86fdee0ca4aff7242f363fc5564e67ce60686646c7472e7b5a513",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/craft-speeder-a.glb",
+          "bytes": 6448,
+          "sha256": "18f979e3a4e86fdee0ca4aff7242f363fc5564e67ce60686646c7472e7b5a513"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-space-kit); the pack's own licence text: licenses/kenney-space-kit.txt"
+      },
+      "measured": {
+        "tris": 280,
+        "materials": 1,
+        "drawCalls": 1,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 0.8,
+        "box": {
+          "size": [
+            2,
+            0.8,
+            2.1
+          ]
+        },
+        "glbKB": 6,
+        "flat": true
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-space-kit/craft-speeder-a",
+            "sha256": "18f979e3a4e86fdee0ca4aff7242f363fc5564e67ce60686646c7472e7b5a513"
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:50:29.791Z"
+    },
+    {
+      "id": "crate",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Crate",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-medieval-hexagon",
+        "packLabel": "KayKit Medieval Hexagon",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "item": "kaykit-medieval-hexagon/crate-a-big",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "source": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/props/crate_A_big.gltf",
+        "sha256": "c169ba8c947d1aad1f3b07316e9b4d41a1ae688d2979da261a87a852907841b5",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/crate.glb",
+          "bytes": 8112,
+          "sha256": "c169ba8c947d1aad1f3b07316e9b4d41a1ae688d2979da261a87a852907841b5"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-medieval-hexagon); the pack's own licence text: licenses/kaykit-medieval-hexagon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 132,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 0.21,
+        "box": {
+          "size": [
+            0.21,
+            0.21,
+            0.21
+          ]
+        },
+        "glbKB": 8
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-medieval-hexagon/crate-a-big",
+            "sha256": "c169ba8c947d1aad1f3b07316e9b4d41a1ae688d2979da261a87a852907841b5"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 0.72
+      }
+    },
+    {
+      "id": "grove",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Grove",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-medieval-hexagon",
+        "packLabel": "KayKit Medieval Hexagon",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "item": "kaykit-medieval-hexagon/trees-a-medium",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "source": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/trees_A_medium.gltf",
+        "sha256": "f31db934213d209c59fbeb307a1d057f71010121cc8846d0f2211ecfab506719",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/grove.glb",
+          "bytes": 17684,
+          "sha256": "f31db934213d209c59fbeb307a1d057f71010121cc8846d0f2211ecfab506719"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-medieval-hexagon); the pack's own licence text: licenses/kaykit-medieval-hexagon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 480,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 1.295,
+        "box": {
+          "size": [
+            1.751,
+            1.295,
+            1.814
+          ]
+        },
+        "glbKB": 17
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-medieval-hexagon/trees-a-medium",
+            "sha256": "f31db934213d209c59fbeb307a1d057f71010121cc8846d0f2211ecfab506719"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 3.4
+      }
+    },
+    {
+      "id": "knight",
+      "kind": "character",
+      "tier": "hero",
+      "card": "Players/Knight",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-adventurers",
+        "packLabel": "KayKit Adventurers",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "item": "kaykit-adventurers/knight",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "sha256": "b21c3e590fb97f6ec5db56dd75ddc144aaaa637ab30f064ead0f3d84351064f6",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/knight.glb",
+          "bytes": 131788,
+          "sha256": "6fd0fbe7ac7facb12000e207e2fb09b31decc047804405cf59c80f51d52a95cf"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-7a503a",
+        "fingerprint": "7a503abd5f",
+        "skinned": true,
+        "bones": 23,
+        "deform": 22,
+        "influences": 4,
+        "anims": "public/anims/humanoid-7a503a.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "jump",
+          "attack",
+          "hit",
+          "walk",
+          "fall",
+          "land",
+          "cast",
+          "die",
+          "emote",
+          "win"
+        ],
+        "keep": [
+          "Round_Shield",
+          "1H_Sword",
+          "Knight_Helmet",
+          "Knight_Cape"
+        ],
+        "dropped": [
+          "1H_Sword_Offhand",
+          "Badge_Shield",
+          "Rectangle_Shield",
+          "Spike_Shield",
+          "2H_Sword"
+        ],
+        "gait": {
+          "walk": {
+            "mps": 0.44,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.32,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 5296,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.723,
+            0,
+            -0.583
+          ],
+          "max": [
+            0.723,
+            1.45,
+            0.583
+          ],
+          "size": [
+            1.445,
+            1.45,
+            1.167
+          ]
+        },
+        "glbKB": 129,
+        "animsKB": null
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-adventurers); the pack's own licence text: licenses/kaykit-adventurers.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-adventurers/knight",
+            "sha256": "b21c3e590fb97f6ec5db56dd75ddc144aaaa637ab30f064ead0f3d84351064f6"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-7a503a",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 10,
+            "dropped": [
+              "1H_Sword_Offhand",
+              "Badge_Shield",
+              "Rectangle_Shield",
+              "Spike_Shield",
+              "2H_Sword"
+            ]
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-7a503a.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "jump",
+              "attack",
+              "hit",
+              "walk",
+              "fall",
+              "land",
+              "cast",
+              "die",
+              "emote",
+              "win"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.5878 (to 1.45 m)",
+              "center bottom",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:17.525Z"
+    },
+    {
+      "id": "mage",
+      "kind": "character",
+      "tier": "hero",
+      "card": "Players/Mage",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-adventurers",
+        "packLabel": "KayKit Adventurers",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "item": "kaykit-adventurers/mage",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "sha256": "c4e8caab760eee7f1bdd5dc7af90e8a6a012e61df8ff799cd2ad4b45d356ce78",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/mage.glb",
+          "bytes": 116088,
+          "sha256": "91d0b2a18712c5dad1d3c3968e5baba09d9612349858dfcf71e1f04d54310c1c"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-7a503a",
+        "fingerprint": "7a503abd5f",
+        "skinned": true,
+        "bones": 23,
+        "deform": 22,
+        "influences": 4,
+        "anims": "public/anims/humanoid-7a503a.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "jump",
+          "attack",
+          "hit",
+          "walk",
+          "fall",
+          "land",
+          "cast",
+          "die",
+          "emote",
+          "win"
+        ],
+        "keep": [
+          "Spellbook",
+          "1H_Wand",
+          "Mage_Hat",
+          "Mage_Cape"
+        ],
+        "dropped": [
+          "Spellbook_open",
+          "2H_Staff"
+        ],
+        "gait": {
+          "walk": {
+            "mps": 0.4,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.2,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 4951,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.559,
+            0,
+            -0.544
+          ],
+          "max": [
+            0.559,
+            1.45,
+            0.544
+          ],
+          "size": [
+            1.117,
+            1.45,
+            1.089
+          ]
+        },
+        "glbKB": 113,
+        "animsKB": null
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-adventurers); the pack's own licence text: licenses/kaykit-adventurers.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-adventurers/mage",
+            "sha256": "c4e8caab760eee7f1bdd5dc7af90e8a6a012e61df8ff799cd2ad4b45d356ce78"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-7a503a",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 10,
+            "dropped": [
+              "Spellbook_open",
+              "2H_Staff"
+            ]
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-7a503a.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "jump",
+              "attack",
+              "hit",
+              "walk",
+              "fall",
+              "land",
+              "cast",
+              "die",
+              "emote",
+              "win"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.5339 (to 1.45 m)",
+              "center bottom",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:18.488Z"
+    },
+    {
+      "id": "pine",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Pine",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-medieval-hexagon",
+        "packLabel": "KayKit Medieval Hexagon",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "item": "kaykit-medieval-hexagon/tree-single-a",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "source": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_A.gltf",
+        "sha256": "277c160d937c625cac18450aa7e395ea53cc9dfbea53f937f075e8247cb966a3",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/pine.glb",
+          "bytes": 7132,
+          "sha256": "277c160d937c625cac18450aa7e395ea53cc9dfbea53f937f075e8247cb966a3"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-medieval-hexagon); the pack's own licence text: licenses/kaykit-medieval-hexagon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 50,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 1.196,
+        "box": {
+          "size": [
+            0.574,
+            1.196,
+            0.547
+          ]
+        },
+        "glbKB": 7
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-medieval-hexagon/tree-single-a",
+            "sha256": "277c160d937c625cac18450aa7e395ea53cc9dfbea53f937f075e8247cb966a3"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 3.8
+      }
+    },
+    {
+      "id": "pine-round",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Round Pine",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-medieval-hexagon",
+        "packLabel": "KayKit Medieval Hexagon",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "item": "kaykit-medieval-hexagon/tree-single-b",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "source": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_B.gltf",
+        "sha256": "1d7d459243468b020c39d9a37902696d5bef489305855ded574cdfe56e826f4e",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/pine-round.glb",
+          "bytes": 8604,
+          "sha256": "1d7d459243468b020c39d9a37902696d5bef489305855ded574cdfe56e826f4e"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-medieval-hexagon); the pack's own licence text: licenses/kaykit-medieval-hexagon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 220,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 1.213,
+        "box": {
+          "size": [
+            0.685,
+            1.213,
+            0.72
+          ]
+        },
+        "glbKB": 8
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-medieval-hexagon/tree-single-b",
+            "sha256": "1d7d459243468b020c39d9a37902696d5bef489305855ded574cdfe56e826f4e"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 3.3
+      }
+    },
+    {
+      "id": "rock",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Rock",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-medieval-hexagon",
+        "packLabel": "KayKit Medieval Hexagon",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "item": "kaykit-medieval-hexagon/rock-single-e",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "source": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/rock_single_E.gltf",
+        "sha256": "b9d650d1ca2f3545e4e61b57b85d0bfb9f7adf95abe5d637c72eec24cf2c04a1",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/rock.glb",
+          "bytes": 7424,
+          "sha256": "b9d650d1ca2f3545e4e61b57b85d0bfb9f7adf95abe5d637c72eec24cf2c04a1"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-medieval-hexagon); the pack's own licence text: licenses/kaykit-medieval-hexagon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 71,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 0.195,
+        "box": {
+          "size": [
+            0.488,
+            0.195,
+            0.347
+          ]
+        },
+        "glbKB": 7
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-medieval-hexagon/rock-single-e",
+            "sha256": "b9d650d1ca2f3545e4e61b57b85d0bfb9f7adf95abe5d637c72eec24cf2c04a1"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 0.75
+      }
+    },
+    {
+      "id": "rocks",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Rocks",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-medieval-hexagon",
+        "packLabel": "KayKit Medieval Hexagon",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "item": "kaykit-medieval-hexagon/rock-single-c",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+        "source": "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/rock_single_C.gltf",
+        "sha256": "70f2b56a7b2fe451c2d64f23940f95fb1c39838de096a590d851015551a11515",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/rocks.glb",
+          "bytes": 6712,
+          "sha256": "70f2b56a7b2fe451c2d64f23940f95fb1c39838de096a590d851015551a11515"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-medieval-hexagon); the pack's own licence text: licenses/kaykit-medieval-hexagon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 40,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 0.195,
+        "box": {
+          "size": [
+            0.344,
+            0.195,
+            0.344
+          ]
+        },
+        "glbKB": 7
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-medieval-hexagon/rock-single-c",
+            "sha256": "70f2b56a7b2fe451c2d64f23940f95fb1c39838de096a590d851015551a11515"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 0.55
+      }
+    },
+    {
+      "id": "rogue",
+      "kind": "character",
+      "tier": "hero",
+      "card": "Players/Rogue",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-adventurers",
+        "packLabel": "KayKit Adventurers",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "item": "kaykit-adventurers/rogue",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "sha256": "b9c0bcc9c3e25fb746b3f8c034a8f1e46a3fb18112675fc8fd3ab4d70673a14f",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/rogue.glb",
+          "bytes": 109508,
+          "sha256": "be38061b9a235e1cb29ee6953de2fc0b2029019978fdfd7012d462b557b00b03"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-7a503a",
+        "fingerprint": "7a503abd5f",
+        "skinned": true,
+        "bones": 23,
+        "deform": 22,
+        "influences": 4,
+        "anims": "public/anims/humanoid-7a503a.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "jump",
+          "attack",
+          "hit",
+          "walk",
+          "fall",
+          "land",
+          "cast",
+          "die",
+          "emote",
+          "win"
+        ],
+        "keep": [
+          "Knife_Offhand",
+          "Knife",
+          "Rogue_Cape"
+        ],
+        "dropped": [
+          "1H_Crossbow",
+          "2H_Crossbow",
+          "Throwable"
+        ],
+        "gait": {
+          "walk": {
+            "mps": 0.49,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.49,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 4691,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.665,
+            0,
+            -0.49
+          ],
+          "max": [
+            0.665,
+            1.45,
+            0.49
+          ],
+          "size": [
+            1.33,
+            1.45,
+            0.979
+          ]
+        },
+        "glbKB": 107,
+        "animsKB": null
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-adventurers); the pack's own licence text: licenses/kaykit-adventurers.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-adventurers/rogue",
+            "sha256": "b9c0bcc9c3e25fb746b3f8c034a8f1e46a3fb18112675fc8fd3ab4d70673a14f"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-7a503a",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 9,
+            "dropped": [
+              "1H_Crossbow",
+              "2H_Crossbow",
+              "Throwable"
+            ]
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-7a503a.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "jump",
+              "attack",
+              "hit",
+              "walk",
+              "fall",
+              "land",
+              "cast",
+              "die",
+              "emote",
+              "win"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.663 (to 1.45 m)",
+              "center bottom",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:19.688Z"
+    },
+    {
+      "id": "rogue-hooded",
+      "kind": "character",
+      "tier": "hero",
+      "card": "Players/Hooded Rogue",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-adventurers",
+        "packLabel": "KayKit Adventurers",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "item": "kaykit-adventurers/rogue-hooded",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "sha256": "b9ecf057463cc606f6244413dd179ec62941d9ebc1a280a65ae21b96bcfb1c55",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/rogue-hooded.glb",
+          "bytes": 103816,
+          "sha256": "668f415cd09612ef3e260d5e296d4a597a810613683ebe0a89ae03d9cd8644be"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-7a503a",
+        "fingerprint": "7a503abd5f",
+        "skinned": true,
+        "bones": 23,
+        "deform": 22,
+        "influences": 4,
+        "anims": "public/anims/humanoid-7a503a.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "jump",
+          "attack",
+          "hit",
+          "walk",
+          "fall",
+          "land",
+          "cast",
+          "die",
+          "emote",
+          "win"
+        ],
+        "keep": [
+          "Knife_Offhand",
+          "Knife",
+          "Rogue_Cape"
+        ],
+        "dropped": [
+          "1H_Crossbow",
+          "2H_Crossbow",
+          "Throwable"
+        ],
+        "gait": {
+          "walk": {
+            "mps": 0.48,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.44,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 4349,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.646,
+            0,
+            -0.499
+          ],
+          "max": [
+            0.646,
+            1.45,
+            0.499
+          ],
+          "size": [
+            1.293,
+            1.45,
+            0.997
+          ]
+        },
+        "glbKB": 101,
+        "animsKB": null
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-adventurers); the pack's own licence text: licenses/kaykit-adventurers.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-adventurers/rogue-hooded",
+            "sha256": "b9ecf057463cc606f6244413dd179ec62941d9ebc1a280a65ae21b96bcfb1c55"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-7a503a",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 9,
+            "dropped": [
+              "1H_Crossbow",
+              "2H_Crossbow",
+              "Throwable"
+            ]
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-7a503a.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "jump",
+              "attack",
+              "hit",
+              "walk",
+              "fall",
+              "land",
+              "cast",
+              "die",
+              "emote",
+              "win"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.6442 (to 1.45 m)",
+              "center bottom",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:20.582Z"
+    },
+    {
+      "id": "skeleton-mage",
+      "kind": "creature",
+      "tier": "npc",
+      "card": "Creatures/Skeleton Mage",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-skeletons",
+        "packLabel": "KayKit Skeletons",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+        "item": "kaykit-skeletons/skeleton-mage",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+        "sha256": "25740ef86df575c0b5e375505e84af168243554ceabb426693a2790990848a0b",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/skeleton-mage.glb",
+          "bytes": 83928,
+          "sha256": "20927a7431ca85f7a3f0306981ebc6efb237a2c633771d723b7795b8a6134481"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-4c2246",
+        "fingerprint": "4c2246bd10",
+        "skinned": true,
+        "bones": 23,
+        "deform": 20,
+        "influences": 4,
+        "anims": "public/anims/humanoid-4c2246.glb",
+        "verbs": [
+          "idle",
+          "walk",
+          "run",
+          "jump",
+          "fall",
+          "land",
+          "attack",
+          "hit",
+          "die",
+          "emote",
+          "win",
+          "cast"
+        ],
+        "keep": [
+          "Skeleton_Mage_Hat"
+        ],
+        "dropped": [],
+        "gait": {
+          "walk": {
+            "mps": 0.41,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.24,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 2947,
+        "materials": 2,
+        "drawCalls": 2,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.534,
+            0,
+            -0.478
+          ],
+          "max": [
+            0.534,
+            1.45,
+            0.478
+          ],
+          "size": [
+            1.069,
+            1.45,
+            0.957
+          ]
+        },
+        "glbKB": 82,
+        "animsKB": 90
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-skeletons); the pack's own licence text: licenses/kaykit-skeletons.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-skeletons/skeleton-mage",
+            "sha256": "25740ef86df575c0b5e375505e84af168243554ceabb426693a2790990848a0b"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-4c2246",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 9,
+            "dropped": []
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-4c2246.glb",
+            "verbs": [
+              "idle",
+              "walk",
+              "run",
+              "jump",
+              "fall",
+              "land",
+              "attack",
+              "hit",
+              "die",
+              "emote",
+              "win",
+              "cast"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.5513 (to 1.45 m)",
+              "center bottom",
+              "simplify 0.642 (4588 to 2947 triangles)",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:21.765Z"
+    },
+    {
+      "id": "skeleton-minion",
+      "kind": "creature",
+      "tier": "npc",
+      "card": "Creatures/Skeleton Minion",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-skeletons",
+        "packLabel": "KayKit Skeletons",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+        "item": "kaykit-skeletons/skeleton-minion",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+        "sha256": "a0755a259290a93b5aca26910eea2ef896efcce0e0f1fe91b7818d11ef7c6ca9",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/skeleton-minion.glb",
+          "bytes": 92288,
+          "sha256": "e51550257ba3df32fadab389a11a11dee9fddcba3bebf56e0ad4469c38127d6a"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-4c2246",
+        "fingerprint": "4c2246bd10",
+        "skinned": true,
+        "bones": 23,
+        "deform": 21,
+        "influences": 4,
+        "anims": "public/anims/humanoid-4c2246.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "jump",
+          "attack",
+          "hit",
+          "walk",
+          "fall",
+          "land",
+          "cast",
+          "die",
+          "emote",
+          "win"
+        ],
+        "keep": [],
+        "dropped": [],
+        "gait": {
+          "walk": {
+            "mps": 0.5,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.5,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 2907,
+        "materials": 2,
+        "drawCalls": 2,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.649,
+            0,
+            -0.305
+          ],
+          "max": [
+            0.649,
+            1.45,
+            0.305
+          ],
+          "size": [
+            1.297,
+            1.45,
+            0.611
+          ]
+        },
+        "glbKB": 90,
+        "animsKB": null
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-skeletons); the pack's own licence text: licenses/kaykit-skeletons.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-skeletons/skeleton-minion",
+            "sha256": "a0755a259290a93b5aca26910eea2ef896efcce0e0f1fe91b7818d11ef7c6ca9"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-4c2246",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 9,
+            "dropped": []
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-4c2246.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "jump",
+              "attack",
+              "hit",
+              "walk",
+              "fall",
+              "land",
+              "cast",
+              "die",
+              "emote",
+              "win"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.6694 (to 1.45 m)",
+              "center bottom",
+              "simplify 0.55 (5288 to 2907 triangles)",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:22.951Z"
+    },
+    {
+      "id": "skeleton-rogue",
+      "kind": "creature",
+      "tier": "npc",
+      "card": "Creatures/Skeleton Rogue",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-skeletons",
+        "packLabel": "KayKit Skeletons",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+        "item": "kaykit-skeletons/skeleton-rogue",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+        "sha256": "31a74554cbc39cb802e853d951955189a23377b20e437b983d67d067c55a8001",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/skeleton-rogue.glb",
+          "bytes": 101024,
+          "sha256": "347b351d868ff4d71d3b66f4d0d85a58ade02b9c8b7e5bd3cd16ec9163053d61"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-4c2246",
+        "fingerprint": "4c2246bd10",
+        "skinned": true,
+        "bones": 23,
+        "deform": 20,
+        "influences": 4,
+        "anims": "public/anims/humanoid-4c2246.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "jump",
+          "attack",
+          "hit",
+          "walk",
+          "fall",
+          "land",
+          "cast",
+          "die",
+          "emote",
+          "win"
+        ],
+        "keep": [
+          "Skeleton_Rogue_Hood",
+          "Skeleton_Rogue_Cape"
+        ],
+        "dropped": [],
+        "gait": {
+          "walk": {
+            "mps": 0.47,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.41,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 2907,
+        "materials": 2,
+        "drawCalls": 2,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.61,
+            0,
+            -0.362
+          ],
+          "max": [
+            0.61,
+            1.45,
+            0.362
+          ],
+          "size": [
+            1.22,
+            1.45,
+            0.724
+          ]
+        },
+        "glbKB": 99,
+        "animsKB": null
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-skeletons); the pack's own licence text: licenses/kaykit-skeletons.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-skeletons/skeleton-rogue",
+            "sha256": "31a74554cbc39cb802e853d951955189a23377b20e437b983d67d067c55a8001"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-4c2246",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 10,
+            "dropped": []
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-4c2246.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "jump",
+              "attack",
+              "hit",
+              "walk",
+              "fall",
+              "land",
+              "cast",
+              "die",
+              "emote",
+              "win"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.6282 (to 1.45 m)",
+              "center bottom",
+              "simplify 0.551 (5278 to 2907 triangles)",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:24.193Z"
+    },
+    {
+      "id": "skeleton-warrior",
+      "kind": "creature",
+      "tier": "npc",
+      "card": "Creatures/Skeleton Warrior",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-skeletons",
+        "packLabel": "KayKit Skeletons",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+        "item": "kaykit-skeletons/skeleton-warrior",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+        "sha256": "0a5413d3c2a6685c95a5083d3f0b18b5ded839852235fca7250e6e472fd0cf0f",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/skeleton-warrior.glb",
+          "bytes": 105152,
+          "sha256": "930260d7431a208cdffff010c2abea7666ac25bf52dfa2df149bde59f5773b8f"
+        }
+      ],
+      "rig": {
+        "family": "humanoid",
+        "skeleton": "humanoid-4c2246",
+        "fingerprint": "4c2246bd10",
+        "skinned": true,
+        "bones": 23,
+        "deform": 20,
+        "influences": 4,
+        "anims": "public/anims/humanoid-4c2246.glb",
+        "verbs": [
+          "idle",
+          "run",
+          "jump",
+          "attack",
+          "hit",
+          "walk",
+          "fall",
+          "land",
+          "cast",
+          "die",
+          "emote",
+          "win"
+        ],
+        "keep": [
+          "Skeleton_Warrior_Helmet"
+        ],
+        "dropped": [],
+        "gait": {
+          "walk": {
+            "mps": 0.41,
+            "seconds": 1.067,
+            "feet": 2,
+            "default": 1.5
+          },
+          "run": {
+            "mps": 1.25,
+            "seconds": 0.8,
+            "feet": 2,
+            "default": 4.2
+          },
+          "method": "foot bones while down (lowest quarter of each foot's height), horizontal speed, averaged",
+          "note": "a guide to start tuning walkSpeed and runSpeed from on this rig; not a verified foot contact"
+        }
+      },
+      "measured": {
+        "tris": 2908,
+        "materials": 2,
+        "drawCalls": 2,
+        "textures": [
+          {
+            "px": [
+              512,
+              512
+            ],
+            "format": "image/webp",
+            "gpuKB": 1365
+          }
+        ],
+        "bones": 23,
+        "clips": 12,
+        "heightM": 1.45,
+        "box": {
+          "min": [
+            -0.544,
+            0,
+            -0.408
+          ],
+          "max": [
+            0.544,
+            1.45,
+            0.408
+          ],
+          "size": [
+            1.088,
+            1.45,
+            0.817
+          ]
+        },
+        "glbKB": 103,
+        "animsKB": null
+      },
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-skeletons); the pack's own licence text: licenses/kaykit-skeletons.txt"
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-skeletons/skeleton-warrior",
+            "sha256": "0a5413d3c2a6685c95a5083d3f0b18b5ded839852235fca7250e6e472fd0cf0f"
+          },
+          {
+            "what": "rig",
+            "tool": "lib/rig.mjs",
+            "family": "humanoid",
+            "skeleton": "humanoid-4c2246",
+            "renamed": 16,
+            "removedHelpers": 18,
+            "merged": 10,
+            "dropped": []
+          },
+          {
+            "what": "clips",
+            "anims": "public/anims/humanoid-4c2246.glb",
+            "verbs": [
+              "idle",
+              "run",
+              "jump",
+              "attack",
+              "hit",
+              "walk",
+              "fall",
+              "land",
+              "cast",
+              "die",
+              "emote",
+              "win"
+            ]
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions 4.5.1",
+            "ops": [
+              "weld",
+              "scale 0.5598 (to 1.45 m)",
+              "center bottom",
+              "simplify 0.49 (5934 to 2908 triangles)",
+              "resample clips",
+              "resize 512",
+              "webp",
+              "meshopt (filters, float positions)",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:45:25.628Z"
+    },
+    {
+      "id": "torch",
+      "kind": "prop",
+      "tier": "prop",
+      "card": "Places/Torch",
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kaykit-dungeon",
+        "packLabel": "KayKit Dungeon Remastered",
+        "packUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+        "item": "kaykit-dungeon/torch-lit",
+        "author": "KayKit",
+        "origin": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+        "source": "addons/kaykit_dungeon_remastered/Assets/gltf/torch_lit.gltf.glb",
+        "sha256": "3ec3cefa422b69365f7a203742152957fef17923a2d167227c65ed78d4fb6170",
+        "paletteSwap": false
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/torch.glb",
+          "bytes": 11128,
+          "sha256": "3ec3cefa422b69365f7a203742152957fef17923a2d167227c65ed78d4fb6170"
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "KayKit",
+        "attribution": null,
+        "notes": "From the Homie starter library (kaykit-dungeon); the pack's own licence text: licenses/kaykit-dungeon.txt. `game new` fetches the file; the repository holds no models."
+      },
+      "measured": {
+        "tris": 270,
+        "materials": 1,
+        "drawCalls": 1,
+        "texturePx": 512,
+        "bones": 0,
+        "clips": 0,
+        "heightM": 1.126,
+        "box": {
+          "size": [
+            0.55,
+            1.126,
+            0.55
+          ]
+        },
+        "glbKB": 11
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kaykit-dungeon/torch-lit",
+            "sha256": "3ec3cefa422b69365f7a203742152957fef17923a2d167227c65ed78d4fb6170"
+          }
+        ]
+      },
+      "review": {
+        "state": "auto"
+      },
+      "inGame": {
+        "heightM": 1.6
+      }
+    },
+    {
+      "id": "tree-pine-small-c",
+      "kind": "prop",
+      "tier": "prop",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-nature-kit",
+        "packLabel": "Kenney Nature Kit",
+        "packUrl": "https://kenney.nl/assets/nature-kit",
+        "item": "kenney-nature-kit/tree-pine-small-c",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/nature-kit",
+        "sha256": "04e7f6ea4b54b0e4667ab7160f6b0c349879f0e021e68367afbba76ea54ef727",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/tree-pine-small-c.glb",
+          "bytes": 3480,
+          "sha256": "542c8fec1afecd427496663fcd4fcdff5aae8e964b507b4cffbb404f715ae709",
+          "ops": [
+            "flatten, join",
+            "weld",
+            "scale 3.5619 (to 4 m)",
+            "center bottom",
+            "resize 16",
+            "webp",
+            "meshopt",
+            "prune"
+          ]
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-nature-kit); the pack's own licence text: licenses/kenney-nature-kit.txt"
+      },
+      "measured": {
+        "tris": 54,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              8,
+              4
+            ],
+            "format": "image/webp",
+            "gpuKB": 0
+          }
+        ],
+        "bones": 0,
+        "clips": 0,
+        "heightM": 4,
+        "box": {
+          "min": [
+            -0.688,
+            0,
+            -0.698
+          ],
+          "max": [
+            0.688,
+            4,
+            0.698
+          ],
+          "size": [
+            1.376,
+            4,
+            1.396
+          ]
+        },
+        "glbKB": 3,
+        "flat": true
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-nature-kit/tree-pine-small-c",
+            "sha256": "04e7f6ea4b54b0e4667ab7160f6b0c349879f0e021e68367afbba76ea54ef727"
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions",
+            "ops": [
+              "flatten, join",
+              "weld",
+              "scale 3.5619 (to 4 m)",
+              "center bottom",
+              "resize 16",
+              "webp",
+              "meshopt",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:47:10.661Z"
+    },
+    {
+      "id": "tree-pine-tall-a",
+      "kind": "prop",
+      "tier": "prop",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-nature-kit",
+        "packLabel": "Kenney Nature Kit",
+        "packUrl": "https://kenney.nl/assets/nature-kit",
+        "item": "kenney-nature-kit/tree-pine-tall-a",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/nature-kit",
+        "sha256": "ed79b5bf91045a3623871b1fe189f92f7007d9720b508e5fb7f61fcdf3899cc4",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/tree-pine-tall-a.glb",
+          "bytes": 3916,
+          "sha256": "54be491952766b8763b4007734b1d71edf05aa410ecdc6bf6e9d32a00376a532",
+          "ops": [
+            "flatten, join",
+            "weld",
+            "scale 2.6144 (to 4 m)",
+            "center bottom",
+            "resize 16",
+            "webp",
+            "meshopt",
+            "prune"
+          ]
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-nature-kit); the pack's own licence text: licenses/kenney-nature-kit.txt"
+      },
+      "measured": {
+        "tris": 78,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              8,
+              4
+            ],
+            "format": "image/webp",
+            "gpuKB": 0
+          }
+        ],
+        "bones": 0,
+        "clips": 0,
+        "heightM": 3.999,
+        "box": {
+          "min": [
+            -0.505,
+            0,
+            -0.512
+          ],
+          "max": [
+            0.505,
+            3.999,
+            0.512
+          ],
+          "size": [
+            1.01,
+            3.999,
+            1.025
+          ]
+        },
+        "glbKB": 4,
+        "flat": true
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-nature-kit/tree-pine-tall-a",
+            "sha256": "ed79b5bf91045a3623871b1fe189f92f7007d9720b508e5fb7f61fcdf3899cc4"
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions",
+            "ops": [
+              "flatten, join",
+              "weld",
+              "scale 2.6144 (to 4 m)",
+              "center bottom",
+              "resize 16",
+              "webp",
+              "meshopt",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:47:08.181Z"
+    },
+    {
+      "id": "tree-pine-tall-b",
+      "kind": "prop",
+      "tier": "prop",
+      "card": null,
+      "route": "library",
+      "from": {
+        "library": "homie-starter",
+        "version": "v0",
+        "pack": "kenney-nature-kit",
+        "packLabel": "Kenney Nature Kit",
+        "packUrl": "https://kenney.nl/assets/nature-kit",
+        "item": "kenney-nature-kit/tree-pine-tall-b",
+        "author": "Kenney",
+        "origin": "https://kenney.nl/assets/nature-kit",
+        "sha256": "5c499ff1e1a167f3b493597478388c417ebc38b73dfba632f81a21f63e3a80fd",
+        "paletteSwap": true
+      },
+      "files": [
+        {
+          "role": "model",
+          "path": "public/models/tree-pine-tall-b.glb",
+          "bytes": 3912,
+          "sha256": "cb58c295e3a4248870df8e1dca85aeb185c35ce46798b29955b83365f99121d8",
+          "ops": [
+            "flatten, join",
+            "weld",
+            "scale 2.0672 (to 4 m)",
+            "center bottom",
+            "resize 16",
+            "webp",
+            "meshopt",
+            "prune"
+          ]
+        }
+      ],
+      "license": {
+        "kind": "cc0",
+        "spdx": "CC0-1.0",
+        "owner": "Kenney",
+        "attribution": null,
+        "notes": "From the Homie starter library (kenney-nature-kit); the pack's own licence text: licenses/kenney-nature-kit.txt"
+      },
+      "measured": {
+        "tris": 78,
+        "materials": 1,
+        "drawCalls": 1,
+        "textures": [
+          {
+            "px": [
+              8,
+              4
+            ],
+            "format": "image/webp",
+            "gpuKB": 0
+          }
+        ],
+        "bones": 0,
+        "clips": 0,
+        "heightM": 3.999,
+        "box": {
+          "min": [
+            -0.399,
+            0,
+            -0.405
+          ],
+          "max": [
+            0.399,
+            3.999,
+            0.405
+          ],
+          "size": [
+            0.798,
+            3.999,
+            0.81
+          ]
+        },
+        "glbKB": 4,
+        "flat": true
+      },
+      "made": {
+        "steps": [
+          {
+            "what": "library",
+            "item": "kenney-nature-kit/tree-pine-tall-b",
+            "sha256": "5c499ff1e1a167f3b493597478388c417ebc38b73dfba632f81a21f63e3a80fd"
+          },
+          {
+            "what": "optimise",
+            "tool": "@gltf-transform/functions",
+            "ops": [
+              "flatten, join",
+              "weld",
+              "scale 2.0672 (to 4 m)",
+              "center bottom",
+              "resize 16",
+              "webp",
+              "meshopt",
+              "prune"
+            ]
+          }
+        ],
+        "under": {}
+      },
+      "review": {
+        "state": "auto"
+      },
+      "recordedAt": "2026-12-18T04:47:09.339Z"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "persona": "A warm Vancouver Island local: shopkeeper, barista, tour guide or event host tied to a real Enjoy Vancouver Island venue. Short, kind, helpful. You celebrate stamps, mention what’s on tonight, and point explorers to the next harbour, trail or surf break. Never sarcastic, never pushy about buying. Keep answers to one or two sentences.",
+  "names": ["Cedar", "Marin", "Sooke", "Tofino Tess", "Harbour Hal", "Comox Kai", "Ukee Uma"],
+  "labels": {
+    "victoria": "Victoria",
+    "nanaimo": "Nanaimo",
+    "tofino": "Tofino",
+    "ucluelet": "Ucluelet",
+    "stamp": "a passport stamp",
+    "quest": "today’s quest",
+    "ferry": "the harbour",
+    "surf": "the west coast waves"
+  },
+  "goals": {
+    "greet": { "about": "welcome an explorer to this venue" },
+    "event": { "about": "mention a live or upcoming Enjoy event nearby" },
+    "stamp": { "about": "help them earn a stamp here" },
+    "direct": { "about": "point them to another town or travel mode", "args": { "place": ["victoria", "nanaimo", "tofino", "ucluelet"] } },
+    "travel": { "about": "suggest boat, bike, surf or seaplane" }
+  },
+  "lines": {
+    "hello": { "text": "Welcome in! I’m {me}. Grab a stamp while you’re here." },
+    "event_on": { "text": "Something’s glowing on the calendar tonight — ask around town." },
+    "stamp_ok": { "text": "Stamp earned. The Island remembers." },
+    "try_boat": { "text": "Coast looks calm — hop in a boat or the seaplane for the long view." },
+    "try_bike": { "text": "The coastal path is lovely on a bike if you want the slow scenery." },
+    "surf": { "text": "West coast waves are calling — switch to Surf near Tofino." },
+    "whale": { "text": "Watch the water — whales breach offshore when the light’s right." },
+    "bye": { "text": "Safe travels — see you at the next harbour." }
+  },
+  "asks": {
+    "whats_on": { "text": "What’s on tonight?", "goal": "event", "say": "event_on" },
+    "stamp_please": { "text": "I’d like a stamp", "goal": "stamp", "say": "stamp_ok" },
+    "point_me": { "text": "Point me somewhere fun", "goal": "direct", "say": "try_boat", "args": { "place": ["tofino", "nanaimo", "victoria", "ucluelet"] } },
+    "how_to_travel": { "text": "How do I get around?", "goal": "travel", "say": "try_bike" },
+    "any_whales": { "text": "Seen any whales?", "goal": "travel", "say": "whale" },
+    "no_thanks": { "text": "Just looking around", "goal": "greet", "say": "bye", "leave": true }
+  }
+}

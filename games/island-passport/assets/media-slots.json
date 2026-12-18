@@ -1,81 +1,280 @@
 {
   "v": 1,
   "game": "island-passport",
-  "notes": "Canonical drop-in targets for generated art, audio and video. Fill paths when media exists; the game view reads these roles from public/ or studio music/.",
+  "notes": "Drop-in paths for Fal / ElevenLabs polish. View code in src/media.ts tries each path under public/ first; missing assets use procedural or bundled fallbacks. Never hotlink third-party URLs in gameplay.",
   "slots": [
     {
-      "id": "hero-wide",
-      "role": "landing-hero",
-      "modality": "image",
-      "path": "games/island-passport/hero/wide.jpg",
-      "aspect": "16:9",
-      "minPx": [1280, 720],
-      "prompt": "Aerial Vancouver Island coast at golden hour: ferry wake, cedar forest, soft Pacific mist, painterly PNW tourism poster."
-    },
-    {
-      "id": "hero-tall",
-      "role": "landing-hero-mobile",
-      "modality": "image",
-      "path": "games/island-passport/hero/tall.jpg",
-      "aspect": "9:16",
-      "minPx": [720, 1280],
-      "prompt": "Phone hero: stamped passport booklet over stylized Island map, cedar green and ocean blue, warm accent."
+      "id": "sky.equirect",
+      "path": "media/sky/island-coast-equirect.jpg",
+      "kind": "sky",
+      "format": "image/jpeg",
+      "aspect": "2:1",
+      "minPx": [2048, 1024],
+      "fallback": "procedural-gradient-sky"
     },
     {
       "id": "env-sky-dawn",
-      "role": "sky",
-      "modality": "image",
-      "path": "games/island-passport/public/env/sky-dawn.jpg",
+      "path": "env/sky-dawn.jpg",
+      "kind": "sky",
+      "format": "image/jpeg",
       "aspect": "2:1",
-      "prompt": "Seamless sky gradient, dawn over the Salish Sea, soft clouds, no land in frame."
+      "fallback": "procedural-gradient-sky"
+    },
+    {
+      "id": "hero-wide",
+      "path": "media/landing/hero-cover-wide.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "aspect": "16:9",
+      "minPx": [1280, 720],
+      "fallback": "palette-gradient-card"
+    },
+    {
+      "id": "hero-tall",
+      "path": "media/landing/hero-cover-tall.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "aspect": "9:16",
+      "minPx": [720, 1280],
+      "fallback": "palette-gradient-card"
+    },
+    {
+      "id": "badge.region.south",
+      "path": "media/badges/region-south.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "minPx": [256, 256],
+      "fallback": "canvas-town-badge"
+    },
+    {
+      "id": "badge.region.central",
+      "path": "media/badges/region-central.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "minPx": [256, 256],
+      "fallback": "canvas-town-badge"
+    },
+    {
+      "id": "badge.region.north",
+      "path": "media/badges/region-north.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "minPx": [256, 256],
+      "fallback": "canvas-town-badge"
+    },
+    {
+      "id": "badge.town.victoria",
+      "path": "media/badges/town-victoria.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "minPx": [128, 128],
+      "fallback": "canvas-town-badge"
+    },
+    {
+      "id": "badge.town.nanaimo",
+      "path": "media/badges/town-nanaimo.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "minPx": [128, 128],
+      "fallback": "canvas-town-badge"
+    },
+    {
+      "id": "badge.town.tofino",
+      "path": "media/badges/town-tofino.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "minPx": [128, 128],
+      "fallback": "canvas-town-badge"
     },
     {
       "id": "landmark-ferry",
-      "role": "landmark-texture",
-      "modality": "image",
-      "path": "games/island-passport/public/landmarks/ferry.jpg",
+      "path": "landmarks/ferry.jpg",
+      "kind": "image",
+      "format": "image/jpeg",
       "aspect": "1:1",
-      "prompt": "Stylized BC ferry side view, postcard flat illustration, cedar and ocean palette."
+      "fallback": "procedural-landmark"
     },
     {
       "id": "landmark-lighthouse",
-      "role": "landmark-texture",
-      "modality": "image",
-      "path": "games/island-passport/public/landmarks/lighthouse.jpg",
+      "path": "landmarks/lighthouse.jpg",
+      "kind": "image",
+      "format": "image/jpeg",
       "aspect": "1:1",
-      "prompt": "Pacific Rim lighthouse, ink-and-watercolour, mist and rocks."
+      "fallback": "procedural-landmark"
     },
     {
       "id": "landmark-totem",
-      "role": "landmark-texture",
-      "modality": "image",
-      "path": "games/island-passport/public/landmarks/totem.jpg",
+      "path": "landmarks/totem.jpg",
+      "kind": "image",
+      "format": "image/jpeg",
       "aspect": "1:1",
-      "prompt": "Respectful stylized coastal First Nations pole silhouette for map marker, not a specific crest."
+      "fallback": "procedural-landmark"
+    },
+    {
+      "id": "texture.terrain.grass",
+      "path": "media/textures/grass-pnw.webp",
+      "kind": "texture",
+      "format": "image/webp",
+      "minPx": [512, 512],
+      "fallback": "vertex-color-terrain"
+    },
+    {
+      "id": "texture.terrain.rock",
+      "path": "media/textures/rock-coast.webp",
+      "kind": "texture",
+      "format": "image/webp",
+      "minPx": [512, 512],
+      "fallback": "vertex-color-terrain"
+    },
+    {
+      "id": "texture.prop.bark",
+      "path": "media/textures/bark-cedar.webp",
+      "kind": "texture",
+      "format": "image/webp",
+      "minPx": [512, 512],
+      "fallback": "model-vertex-colors"
+    },
+    {
+      "id": "texture.terrain.sand",
+      "path": "media/textures/sand-shore.webp",
+      "kind": "texture",
+      "format": "image/webp",
+      "minPx": [512, 512],
+      "fallback": "vertex-color-terrain"
+    },
+    {
+      "id": "ui.postcard.frame",
+      "path": "media/ui/postcard-frame.webp",
+      "kind": "image",
+      "format": "image/webp",
+      "minPx": [800, 600],
+      "fallback": "canvas-rounded-frame"
+    },
+    {
+      "id": "audio.ambience.ocean",
+      "path": "sfx/ambience/ocean-loop.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "none"
     },
     {
       "id": "ambience-coast",
-      "role": "ambience",
-      "modality": "audio",
-      "path": "music/island-passport/island-ambience-loop.ogg",
-      "manifest": "music/manifest.json#island-ambience",
-      "prompt": "Gentle loop: distant surf, gulls, light wind in cedar—phone-safe levels, seamless 30–60 s."
+      "path": "sfx/ambience/coast-loop.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "none"
     },
     {
-      "id": "sfx-ui",
-      "role": "ui-sfx",
-      "modality": "audio",
-      "path": "music/island-passport/sfx/",
-      "manifest": "music/manifest.json#island-passport-sfx",
-      "effects": ["click", "confirm", "coin", "whoosh"]
+      "id": "audio.ambience.forest",
+      "path": "sfx/ambience/forest-loop.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "none"
     },
     {
-      "id": "trailer-30s",
-      "role": "trailer",
-      "modality": "video",
-      "path": "videos/island-passport/trailer.mp4",
-      "manifest": "videos/manifest.json#island-passport-trailer",
-      "prompt": "30 s silent loop: fly over Island map, stamp animation, quest badge—no logos except EnjoyHere credit end card."
+      "id": "audio.ambience.harbour",
+      "path": "sfx/ambience/harbour-loop.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "none"
+    },
+    {
+      "id": "audio.sfx.stamp",
+      "path": "sfx/events/stamp-thud.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "procedural-thud"
+    },
+    {
+      "id": "audio.sfx.discovery",
+      "path": "sfx/events/discovery-chime.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "manifest-coin"
+    },
+    {
+      "id": "audio.sfx.ferry",
+      "path": "sfx/events/ferry-horn.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "procedural-horn"
+    },
+    {
+      "id": "audio.sfx.engine",
+      "path": "sfx/vehicles/car-hum.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "procedural-thud"
+    },
+    {
+      "id": "audio.sfx.bike",
+      "path": "sfx/vehicles/bike-whirr.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "procedural-thud"
+    },
+    {
+      "id": "audio.sfx.surf",
+      "path": "sfx/vehicles/surf-wash.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "none"
+    },
+    {
+      "id": "audio.sfx.seaplane",
+      "path": "sfx/vehicles/seaplane-pass.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "procedural-horn"
+    },
+    {
+      "id": "audio.sfx.whale",
+      "path": "sfx/wildlife/whale-blow.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "procedural-horn"
+    },
+    {
+      "id": "audio.music.island",
+      "path": "sfx/music/island-loop.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "none"
+    },
+    {
+      "id": "audio.sfx.fanfare",
+      "path": "sfx/events/quest-fanfare.ogg",
+      "kind": "audio",
+      "format": "audio/ogg",
+      "fallback": "manifest-powerup"
+    },
+    {
+      "id": "voice.guide.welcome.en",
+      "path": "sfx/voice/en/welcome.ogg",
+      "kind": "voice",
+      "format": "audio/ogg",
+      "fallback": "none"
+    },
+    {
+      "id": "voice.guide.stamp.en",
+      "path": "sfx/voice/en/stamp-here.ogg",
+      "kind": "voice",
+      "format": "audio/ogg",
+      "fallback": "none"
+    },
+    {
+      "id": "voice.guide.welcome.fr",
+      "path": "sfx/voice/fr/welcome.ogg",
+      "kind": "voice",
+      "format": "audio/ogg",
+      "fallback": "none"
+    },
+    {
+      "id": "voice.guide.stamp.fr",
+      "path": "sfx/voice/fr/stamp-here.ogg",
+      "kind": "voice",
+      "format": "audio/ogg",
+      "fallback": "none"
     }
   ]
 }

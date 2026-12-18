@@ -1,0 +1,38 @@
+node_modules/
+site/src/runtime/
+site/src/tools/
+# This computer's own state: the site's workers.dev address (it names the Cloudflare account, often after its owner).
+.studio/
+# This person's own Claude Code settings for this studio (the status line, for one).
+.claude/settings.local.json
+site/dist/
+site/.wrangler/
+.wrangler/
+.dev.vars
+.env
+# Provider-owned credential stores and local environment files never belong in git.
+.env.*
+.projects/vault/
+.projects/cache/
+*.log
+# Port checks: receipts and screenshots of each run (games/<id>/.port/check-*/).
+games/*/.port/
+# Screenshots from check and look runs.
+.checks/
+# Performance runs (homie-studio perf, the perf skill): numbers, screenshots and CPU profiles of each run.
+.perf/
+# Large media lives in this studio's storage (R2, after storage add: media move) or is served by the site; the manifests beside it (which name each file's R2 copy) are committed.
+# Working files of the music and video skills (frames, captures, provider answers) stay on this computer.
+music/**/work/
+videos/**/work/
+music/**/*.wav
+music/**/*.mp3
+music/**/*.flac
+videos/**/*.mp4
+videos/**/*.mov
+videos/**/*.webm
+# 3D: raw provider output, high-poly sources and Blender files stay on this computer (or the studio's R2): never shipped, never committed. The phone-sized model in games/<id>/public/models/ is committed.
+art/**/raw/
+*.blend
+*.blend1
+*.fbx

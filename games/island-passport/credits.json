@@ -1,0 +1,85 @@
+{
+  "parts": [
+    {
+      "what": "Kenney Cube Pets (models)",
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/cube-pets",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    },
+    {
+      "what": "KayKit Adventurers (models)",
+      "author": "KayKit",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    },
+    {
+      "what": "KayKit Medieval Hexagon (models)",
+      "author": "KayKit",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    },
+    {
+      "what": "Kenney Pirate Kit (models)",
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/pirate-kit",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    },
+    {
+      "what": "KayKit City Builder Bits (models)",
+      "author": "KayKit",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    },
+    {
+      "what": "KayKit Dungeon Remastered (models)",
+      "author": "KayKit",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    },
+    {
+      "what": "Kenney Space Kit (models)",
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/space-kit",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    },
+    {
+      "what": "KayKit Skeletons (models)",
+      "author": "KayKit",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    },
+    {
+      "what": "Kenney Nature Kit (models)",
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/nature-kit",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Copied from the Homie starter library",
+      "asset": true
+    }
+  ]
+}
